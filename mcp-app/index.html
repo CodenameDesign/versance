@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versance MCP app: mockups</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Roboto+Mono:wght@400;500&display=swap");
+</style>
+<style>
+/* Versance design tokens (design-tokens/tokens.css), inlined unchanged */
+:root {
+  /* Color: text */
+  --color-text: #000000;                     /* [both] body text (--ink) */
+  --color-text-muted: #65728e;               /* [both] labels, captions (--muted) */
+  --color-text-faint: #8d96aa;               /* [both] placeholders, disabled text (--faint) */
+
+  /* Color: brand (extension indigo) */
+  --color-primary: #324efe;                  /* [ext] the one accent (--accent): links, active states, primary buttons, focus */
+  --color-primary-hover: #2c45e0;            /* [ext] primary hover (--accent-hover) */
+  --color-primary-dark: #263bc1;             /* [ext] primary pressed (--accent-pressed) */
+  --color-primary-tint-8: #eff1ff;           /* [ext] hover on rows and rail buttons (--accent-tint-8) */
+  --color-primary-tint-15: #e0e4ff;          /* [ext] selected pill, citation chip (--accent-tint-15) */
+  --color-primary-tint-25: #ccd3ff;          /* [ext] disabled primary button, low-emphasis outlines (--accent-tint-25) */
+
+  /* Color: surfaces and lines */
+  --color-ink: #0a1922;                      /* [both] near-black: the admin sidebar and the dark pill button (--exception-dark) */
+  --color-ink-soft: #0d2030;                 /* [app] hover on the dark sidebar (the web app's dark-theme sidebar) */
+  --color-surface: #ffffff;                  /* [both] cards, menus, inputs (--panel, --bg) */
+  --color-page-bg: #f9f9f9;                  /* [ext] page tint, code boxes, tool pane (--pane) */
+  --color-surface-alt: #f3f5f9;              /* [both] chips, tiles, hover fills (--hover) */
+  --color-border: #d9dde5;                   /* [both] borders and rules (--line) */
+  --color-link-underline: rgba(50, 78, 254, 0.4); /* [ours] underline on admin links */
+
+  /* Color: status */
+  --color-success: #5ac47e;                  /* [app] the web app's green (--accent, --green): toggle on, "ask" actions */
+  --color-success-bg: #def3e5;               /* [app] pale green fill (--accent-bg) */
+  --color-success-text: #1c6b38;             /* [app] text on the pale green (--accent-text) */
+  --color-danger: #dc2927;                   /* [ext] high severity (--risk-high) */
+  --color-warning: #f59d0a;                  /* [ext] medium severity (--risk-medium) */
+  --color-amber: #e2b43d;                    /* [both] news tag, "create" actions (--tag-news, --amber) */
+
+  /* Color: source tags */
+  --color-tag-filing-app: #2b40c5;           /* [app] filing tag in the web app (--col-filing) */
+  --color-tag-transcript: #ea5b5b;           /* [both] transcript tag (--tag-transcript, .tg.transcript) */
+
+  /* Color: web app (versance.html) */
+  --app-nav-active: #c7e2f0;                 /* [app] active sidebar item fill (.navbtn.active) */
+  --app-accent-dark: #3da865;                /* [app] accent hover (--accent-d) */
+
+  /* Color: web app dark theme (reference only: the admin is light) */
+  --app-dark-line: #1a3040;                  /* [app] dark theme borders */
+  --app-dark-hover: #152838;                 /* [app] dark theme hover and chips */
+  --app-dark-accent-bg: #0d2a18;             /* [app] dark theme selected fill */
+  --app-source-transcript: #334efe;          /* [app] the web app's transcript source colour (--col-transcript), one digit from the extension's indigo */
+  --app-dark-accent-text: #7dd498;           /* [app] dark theme accent text */
+
+  /* Typography */
+  --font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* [both] the typeface of the web app and the extension */
+  --font-family-mono: "Roboto Mono", monospace; /* [app] the web app composer and code */
+  --letter-spacing: 0;                       /* [app] the web app sets none (the hero title uses -0.5px) */
+  --font-size-md: 14px;                      /* [ext] body text (--fs-body) */
+  --line-height-md: 21px;                    /* [ext] body line height (--lh-body 1.5) */
+  --font-size-lg: 18px;                      /* [ext] help title (--fs-help-h1) */
+  --line-height-lg: 22.5px;                  /* [ext] help title line height (1.25) */
+  --font-size-title: 28px;                   /* [app] page title (.hero h1) */
+  --line-height-title: 34px;                 /* [ours] page title line height */
+  --font-weight-title: 700;                  /* [app] page title weight */
+  --font-size-table: 14px;                   /* [ext] table text (--fs-body) */
+  --line-height-table: 21px;                 /* [ext] table line height */
+  --font-size-nav: 13px;                     /* [app] sidebar item text (.new-btn 13px) */
+  --line-height-nav: 20px;                   /* [ours] sidebar item line height */
+  --font-size-thead: 11px;                   /* [ext] table head, uppercase caps (--fs-caps) */
+  --line-height-thead: 16px;                 /* [ours] table head line height */
+  --font-size-caption: 12px;                 /* [ext] captions, code badges (--fs-small) */
+  --line-height-caption: 18px;               /* [ours] caption line height */
+  --font-weight-regular: 400;                /* [ext] body (--fw-regular) */
+  --font-weight-semibold: 600;               /* [ext] pane titles, selected pills (--fw-semibold) */
+  --font-weight-bold: 700;                   /* [ext] buttons, tags, nav (--fw-bold) */
+  --line-height-body: 1.5;                   /* [ext] unitless body line height (--lh-body) */
+  --font-weight-thead: 600;                  /* [ext] table head */
+
+  /* Radius */
+  --radius-cite: 4px;                        /* [ext] citation chip (--r-cite) */
+  --radius-tag: 6px;                         /* [ext] source tags (--r-tag) */
+  --radius-sm: 8px;                          /* [ext] buttons, small cards (--r-btn) */
+  --radius-box: 10px;                        /* [ext] inputs, tab strip (--r-box) */
+  --radius-panel: 12px;                      /* [ext] cards and tiles (--r-panel) */
+  --radius-pill: 999px;                      /* [both] pills, tabs, sidebar items, toggles */
+  --radius-round: 50%;                       /* [ext] icon buttons, send button, dots */
+
+  /* Spacing */
+  --space-1: 4px;                            /* [ours] admin scale */
+  --space-2: 8px;                            /* [ours] admin scale */
+  --space-3: 12px;                           /* [ours] admin scale */
+  --space-4: 16px;                           /* [ours] admin scale */
+  --space-5: 20px;                           /* [app] web app sidebar padding */
+  --space-6: 24px;                           /* [ours] admin scale */
+  --space-8: 32px;                           /* [ours] admin scale */
+  --pad-btn: 7px 13px;                       /* [ext] button padding (--pad-btn) */
+  --pad-pill: 6px 12px;                      /* [ext] pill padding (--pad-pill) */
+  --page-padding: 40px;                      /* [ours] main area padding */
+  --card-padding: 24px;                      /* [ours] card padding */
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.06); /* [app] resting card (--shadow-sm) */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.08); /* [app] composer, menus, popovers (--shadow) */
+  --shadow-sm-dark: 0 1px 2px rgba(0, 0, 0, 0.3), 0 3px 10px rgba(0, 0, 0, 0.4); /* [app] resting card in the web app dark theme */
+  --shadow-dark: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.5); /* [app] composer and menus in the web app dark theme */
+  --shadow-lg: 0 16px 40px rgba(10, 25, 34, 0.3); /* [ours] dialogs and the System menu drawer */
+
+  /* Motion */
+  --duration-hover: 0.15s;                   /* [ext] colour fades (--dur) */
+  --duration-fast: 0.12s;                    /* [ext] button and nav hover (--dur-fast) */
+  --duration-menu-item: 0.15s;               /* [ext] same as hover */
+  --ease-standard: ease;                     /* [ours] transition timing */
+  --focus-ring: 2px solid var(--color-primary); /* [ext] keyboard focus on buttons and links, with a 2px offset (--focus-ring) */
+
+  /* Layout */
+  --sidebar-width: 230px;                    /* [app] the web app sidebar width (.sidebar) */
+  --rail-width: 40px;                        /* [ext] the extension icon rail (--rail-w) */
+  --content-max-width: 1200px;               /* [ours] admin content width */
+}
+</style>
+<style>
+/* Versance MCP app mockups. Built only from the Versance tokens (design-tokens/tokens.css, inlined above). */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-page-bg);color:var(--color-text);font:var(--font-weight-regular) var(--font-size-md)/var(--line-height-md) var(--font-family);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--color-primary);text-decoration:underline;text-decoration-color:var(--color-link-underline);text-underline-offset:2px;transition:color var(--duration-hover) var(--ease-standard)}
+a:hover{color:var(--color-primary-hover)}
+:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.field:focus-visible{outline:none}
+.muted{color:var(--color-text-muted)}
+.faint{color:var(--color-text-faint)}
+.small{font-size:var(--font-size-caption);line-height:var(--line-height-caption)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:16px;height:16px}
+.logo{display:block;height:38px;width:auto}
+
+/* ---------- Components ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:var(--pad-btn);border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-text);font-size:var(--font-size-md);line-height:var(--line-height-nav);font-weight:var(--font-weight-semibold);text-decoration:none;white-space:nowrap;transition:border-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard)}
+.btn:hover{border-color:var(--color-primary);color:var(--color-primary)}
+.btn.p{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-surface)}
+.btn.p:hover{background:var(--color-primary-hover);border-color:var(--color-primary-hover);color:var(--color-surface)}
+.btn.p:active{background:var(--color-primary-dark);border-color:var(--color-primary-dark)}
+.btn.p:disabled{background:var(--color-primary-tint-25);border-color:var(--color-primary-tint-25);cursor:not-allowed}
+.btn.o{color:var(--color-primary);border-color:var(--color-primary-tint-25)}
+.btn.o:hover{border-color:var(--color-primary)}
+.btn.danger{color:var(--color-danger)}
+.btn.danger:hover{border-color:var(--color-danger);color:var(--color-danger)}
+.btn.block{display:flex;width:100%;padding:var(--space-3) var(--space-4)}
+.btn.sm{padding:var(--space-1) var(--space-3);font-size:13px}
+.btn .ico{width:16px;height:16px}
+
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel);padding:var(--card-padding)}
+.card.flat{background:var(--color-surface-alt);border-color:var(--color-surface-alt)}
+.ct{font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold)}
+.ct-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4)}
+.ct-row .ct{margin:0}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:var(--pad-pill);border-radius:var(--radius-pill);background:var(--color-surface-alt);color:var(--color-text-muted);font-size:13px;line-height:var(--line-height-nav)}
+.pill.sel{background:var(--color-primary-tint-15);color:var(--color-primary);font-weight:var(--font-weight-semibold)}
+.st{display:inline-flex;align-items:center;gap:6px;padding:var(--space-1) 10px;border-radius:var(--radius-pill);font-size:var(--font-size-caption);line-height:var(--space-4);font-weight:var(--font-weight-semibold);white-space:nowrap}
+.st.ok{background:var(--color-success-bg);color:var(--color-success-text)}
+.st.warn,.st.idle{background:var(--color-surface-alt);color:var(--color-text)}
+.st.warn::before,.st.idle::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-warning)}
+.st.idle::before{background:var(--color-text-faint)}
+.st.sel{background:var(--color-primary-tint-15);color:var(--color-primary)}
+.tg{display:inline-block;font:var(--font-weight-bold) 10px var(--font-family);letter-spacing:.4px;padding:3px var(--space-2);border-radius:var(--radius-tag);color:var(--color-surface);text-transform:uppercase;vertical-align:middle}
+.tg.d{background:var(--color-primary)}
+.tg.r{background:var(--color-tag-transcript)}
+.tg.n{background:var(--color-text-muted)}
+
+.tabs{display:inline-flex;max-width:100%;overflow-x:auto;gap:2px;padding:var(--space-1);background:#E6E6E6;border-radius:var(--radius-box)}
+.tabs button{white-space:nowrap;border:0;background:transparent;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);font-size:13px;line-height:var(--line-height-nav);font-weight:var(--font-weight-semibold);color:var(--color-text-muted);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}
+.tabs button:hover{color:var(--color-text)}
+.tabs button[aria-selected=true]{background:var(--color-surface);color:var(--color-text)}
+.tabs.full{display:flex}
+.tabs.full button{flex:1}
+
+.field{width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:var(--radius-box);background:var(--color-surface);color:var(--color-text);font:inherit;transition:border-color var(--duration-hover) var(--ease-standard)}
+.field::placeholder{color:var(--color-text-faint);font-style:italic}
+.field:focus{border-color:var(--color-primary);outline:none}
+select.field{appearance:none;-webkit-appearance:none;padding:var(--space-3) 36px var(--space-3) 14px;cursor:pointer}
+select.field:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.selw{position:relative}
+.selw .ico{position:absolute;right:var(--space-3);top:50%;margin-top:-8px;width:16px;height:16px;color:var(--color-text-muted);pointer-events:none}
+.lbl{display:block;margin-bottom:6px;font-size:13px;line-height:var(--line-height-nav);font-weight:var(--font-weight-semibold)}
+.lbl-row{display:flex;justify-content:space-between;align-items:baseline}
+.lbl-row .lbl{margin-bottom:6px}
+.lbl-row a{font-size:13px;line-height:var(--line-height-nav);margin-bottom:6px}
+.fgroup+.fgroup{margin-top:var(--space-4)}
+.hint{margin-top:6px;font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--color-text-muted)}
+.check{display:flex;gap:var(--space-2);align-items:flex-start;font-size:13px;line-height:var(--line-height-nav)}
+.check input,.radio input{accent-color:var(--color-primary);width:16px;height:16px;margin:2px 0 0}
+.tog{position:relative;flex:0 0 auto;width:26px;height:15px;border:0;padding:0;border-radius:var(--radius-pill);background:var(--color-border);transition:background-color .18s var(--ease-standard)}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--color-surface);transition:transform .18s var(--ease-standard)}
+.tog[aria-checked=true]{background:var(--color-primary)}
+.tog[aria-checked=true]::after{transform:translateX(11px)}
+
+.note{background:var(--color-primary-tint-8);border:1px solid var(--color-primary-tint-15);border-radius:var(--radius-panel);padding:var(--space-4) var(--space-5)}
+.note h3{font-size:var(--font-size-md);line-height:var(--line-height-md);font-weight:var(--font-weight-bold);color:var(--color-primary);margin-bottom:var(--space-1)}
+.note p{font-size:13px;line-height:var(--line-height-nav)}
+.note .btn{margin-top:var(--space-3);background:var(--color-surface)}
+.tile{display:flex;gap:var(--space-3);align-items:flex-start;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel);padding:var(--space-3) var(--space-4);font-size:13px;line-height:var(--line-height-nav)}
+.tile .ico{margin-top:1px}
+.tile.warn .ico{color:var(--color-warning)}
+.banner{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-5);border-radius:var(--radius-panel);background:var(--color-success-bg);border:1px solid var(--color-success);color:var(--color-success-text)}
+.banner .ico{width:24px;height:24px}
+.banner b{display:block;font-size:var(--font-size-md);line-height:var(--line-height-md)}
+.banner span{font-size:13px;line-height:var(--line-height-nav)}
+.banner a{margin-left:auto;color:var(--color-success-text);font-weight:var(--font-weight-semibold);white-space:nowrap}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:var(--font-size-thead);line-height:var(--line-height-thead);font-weight:var(--font-weight-thead);text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);padding:var(--space-2);border-bottom:1px solid var(--color-border);white-space:nowrap}
+.tbl td{padding:var(--space-3) var(--space-2);border-bottom:1px solid var(--color-surface-alt);font-size:var(--font-size-table);line-height:var(--line-height-table);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.r,.tbl th.r{text-align:right}
+.tbl td.num{font-variant-numeric:tabular-nums}
+.tblw{overflow-x:auto}
+
+.bar{height:8px;border-radius:var(--radius-pill);background:var(--color-surface-alt);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:var(--radius-pill);background:var(--color-primary)}
+.code{display:block;padding:10px 14px;background:var(--color-page-bg);border:1px solid var(--color-border);border-radius:var(--radius-box);font-family:var(--font-family-mono);font-size:13px;line-height:var(--line-height-nav);overflow-x:auto;white-space:nowrap}
+.urlrow{display:flex;gap:var(--space-2)}
+.urlrow .code{flex:1;min-width:0}
+.num-c{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--color-primary-tint-15);color:var(--color-primary);font-size:13px;font-weight:var(--font-weight-bold)}
+.steps li{display:flex;gap:var(--space-3);align-items:flex-start}
+.steps li+li{margin-top:var(--space-4)}
+.steps b{display:block;font-size:var(--font-size-md);line-height:var(--line-height-md)}
+.steps p{font-size:13px;line-height:var(--line-height-nav);color:var(--color-text-muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color-text-faint)}
+.dot.pulse{animation:pulse 1.6s var(--ease-standard) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- Layout ---------- */
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4)}
+.g2.l{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.card,.note,.tile{min-width:0}
+.stack>*+*{margin-top:var(--space-4)}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4);margin-bottom:var(--space-6)}
+.page-head h1,h1.title{font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title)}
+.page-head p{margin-top:var(--space-1);color:var(--color-text-muted)}
+.period{display:flex;align-items:center;gap:var(--space-3)}
+.period .lbl{margin:0}
+.row{display:flex;align-items:center;gap:var(--space-3)}
+.row.sb{justify-content:space-between}
+
+/* shells: only one is visible at a time */
+body[data-shell=public] #shell-auth,body[data-shell=public] #shell-console,
+body[data-shell=auth] #shell-public,body[data-shell=auth] #shell-console,
+body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{display:none}
+
+/* ---------- Console shell (the web app's white sidebar) ---------- */
+.app{display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:var(--space-5);background:var(--color-surface);border-right:1px solid var(--color-border)}
+.side .logo{margin:0 0 30px}
+.nb{display:flex;align-items:center;gap:9px;width:100%;padding:7.5px 10px;margin-bottom:6px;border-radius:var(--radius-pill);color:var(--color-text-muted);font-size:var(--font-size-md);line-height:var(--line-height-nav);text-decoration:none;transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}
+.nb .ico{width:17px;height:17px}
+.nb:hover{background:var(--color-surface-alt);color:var(--color-text)}
+.nb.on{background:var(--app-nav-active);color:var(--color-text);font-weight:var(--font-weight-semibold)}
+.side-sp{flex:1}
+.org{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);text-align:left;font-size:13px;line-height:var(--line-height-nav)}
+.org:hover{background:var(--color-surface-alt)}
+.org b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--font-weight-semibold)}
+.org .ico{width:16px;height:16px;color:var(--color-text-muted)}
+.me{margin:var(--space-3) var(--space-2) 0;font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--color-text-muted)}
+.main{padding:var(--page-padding) var(--page-padding) calc(var(--page-padding) + var(--space-8));min-width:0}
+.wrap{max-width:var(--content-max-width);margin:0 auto}
+
+/* ---------- Auth shell ---------- */
+#shell-auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:var(--space-8) var(--space-4)}
+.auth-card{width:100%;max-width:520px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel);box-shadow:var(--shadow-sm);padding:var(--space-8)}
+.auth-card .logo{margin:0 auto var(--space-5)}
+.auth-card.flow{display:flex;flex-direction:column;min-height:820px}
+.auth-card.flow>.btns,.auth-card.flow>.auth-foot{margin-top:auto}
+.auth-card.flow>.auth-foot{padding-top:var(--space-5)}
+.auth-card h1{font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold);text-align:center;margin-bottom:var(--space-4)}
+.auth-card .sub{text-align:center;color:var(--color-text-muted);margin:calc(var(--space-2) * -1) 0 var(--space-5)}
+.auth-card .note,.auth-card .tile,.auth-card .who{margin-bottom:var(--space-5)}
+.auth-foot{margin-top:var(--space-5);text-align:center;font-size:13px;line-height:var(--line-height-nav);color:var(--color-text-muted)}
+.auth-links{margin-top:var(--space-4);font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--color-text-faint);text-align:center}
+.who{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-box);font-size:13px;line-height:var(--line-height-nav)}
+.who span{display:block;color:var(--color-text-muted)}
+.who b{font-weight:var(--font-weight-semibold)}
+.or{display:flex;align-items:center;gap:var(--space-3);margin:var(--space-4) 0;color:var(--color-text-muted);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--color-border)}
+.stepper{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-5);font-size:13px;line-height:var(--line-height-nav)}
+.stepper li{display:flex;align-items:center;gap:var(--space-2);color:var(--color-text-muted)}
+.stepper .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--color-surface-alt);font-size:12px;font-weight:var(--font-weight-bold)}
+.stepper .n .ico{width:14px;height:14px}
+.stepper li.done{color:var(--color-success-text)}
+.stepper li.done .n{background:var(--color-success-bg);color:var(--color-success-text)}
+.stepper li.cur{color:var(--color-text);font-weight:var(--font-weight-semibold)}
+.stepper li.cur .n{background:var(--color-primary);color:var(--color-surface)}
+.perm{margin-bottom:var(--space-4)}
+.perm h3{font-size:13px;line-height:var(--line-height-nav);font-weight:var(--font-weight-bold);margin-bottom:var(--space-2)}
+.perm li{display:flex;gap:var(--space-3);align-items:flex-start;font-size:13px;line-height:var(--line-height-nav)}
+.perm li+li{margin-top:var(--space-2)}
+.perm .ico{width:16px;height:16px;margin-top:2px}
+.perm .yes .ico{color:var(--color-success-text)}
+.perm .no .ico{color:var(--color-danger)}
+.fine{padding:var(--space-3) var(--space-4);margin-bottom:var(--space-5);border-radius:var(--radius-box);background:var(--color-surface-alt);font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--color-text-muted)}
+.fine b{color:var(--color-text)}
+.btns{display:flex;gap:var(--space-3)}
+.btns .btn{flex:1}
+.btns .btn.grow{flex:1.6}
+.planopt{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-panel);cursor:pointer;transition:border-color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard)}
+.planopt+.planopt{margin-top:var(--space-3)}
+.planopt:hover{border-color:var(--color-primary-tint-25)}
+.planopt:has(input:checked){border-color:var(--color-primary);background:var(--color-primary-tint-8)}
+.planopt input{accent-color:var(--color-primary);width:16px;height:16px;margin:2px 0 0}
+.planopt .grow{flex:1}
+.planopt b{display:flex;justify-content:space-between;gap:var(--space-3);font-size:var(--font-size-md);line-height:var(--line-height-md)}
+.planopt span{font-size:13px;line-height:var(--line-height-nav);color:var(--color-text-muted)}
+.big-check{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 auto var(--space-4);border-radius:50%;background:var(--color-success-bg);color:var(--color-success-text)}
+.big-check .ico{width:24px;height:24px}
+
+/* ---------- Public homepage ---------- */
+.pnav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--space-6);padding:var(--space-3) var(--space-8);background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+.pnav nav{display:flex;gap:var(--space-1)}
+.pnav nav a{padding:6px var(--space-3);border-radius:var(--radius-pill);color:var(--color-text-muted);font-size:var(--font-size-md);text-decoration:none;font-weight:var(--font-weight-semibold)}
+.pnav nav a:hover{background:var(--color-surface-alt);color:var(--color-text)}
+.pnav .sp{flex:1}
+.pnav .signin{color:var(--color-text);font-weight:var(--font-weight-semibold);text-decoration:none;padding:6px var(--space-3)}
+.pwrap{max-width:1184px;margin:0 auto;padding-left:var(--space-8);padding-right:var(--space-8)}
+.hero{background:var(--color-page-bg);border-bottom:1px solid var(--color-border)}
+.hero .pwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:var(--space-8);align-items:center;padding-top:72px;padding-bottom:72px}
+.hero h1{margin:var(--space-4) 0 var(--space-4);font-size:44px;line-height:50px;font-weight:var(--font-weight-title);letter-spacing:-.5px;max-width:20ch;text-wrap:balance}
+.hero .lede{max-width:52ch;font-size:var(--font-size-lg);line-height:var(--line-height-lg);color:var(--color-text-muted)}
+.hero .cta{display:flex;gap:var(--space-3);margin:var(--space-6) 0 var(--space-4)}
+.hero .cta .btn{padding:var(--space-3) var(--space-5)}
+.hero .works{font-size:13px;color:var(--color-text-muted)}
+.panel{box-shadow:var(--shadow)}
+.panel .tabs{margin-bottom:var(--space-5)}
+.panes{display:grid}
+.panes>[data-pane]{grid-area:1/1}
+.panel .panes>[data-pane][hidden]{display:block!important;visibility:hidden}
+.sect{padding-top:56px;padding-bottom:56px}
+.sect h2{font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title);margin-bottom:var(--space-6)}
+.sect h2+.muted{margin:calc(var(--space-4) * -1) 0 var(--space-6)}
+.stats{padding-top:48px;padding-bottom:48px;text-align:center}
+.stats b{display:block;font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title)}
+.stats span{font-size:var(--font-size-md);color:var(--color-text-muted)}
+.feat h3,.how h3{font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold);margin-bottom:var(--space-2)}
+.feat .ico{width:22px;height:22px;color:var(--color-primary);margin-bottom:var(--space-3)}
+.feat p,.how p{color:var(--color-text-muted)}
+.how .num-c{margin-bottom:var(--space-3)}
+.cmp{border-collapse:separate;border-spacing:0;width:100%}
+.cmp th,.cmp td{padding:var(--space-3) var(--space-5);text-align:left;border-bottom:1px solid var(--color-surface-alt);font-size:var(--font-size-table);line-height:var(--line-height-table);vertical-align:middle}
+.cmp thead th{vertical-align:top;border-bottom:1px solid var(--color-border);padding-top:var(--space-5);padding-bottom:var(--space-5);font-weight:var(--font-weight-semibold)}
+.cmp thead th .price{display:block;margin:var(--space-1) 0 var(--space-3);font-weight:var(--font-weight-regular);color:var(--color-text-muted)}
+.cmp thead th .nm{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold)}
+.cmp tbody th{font-weight:var(--font-weight-semibold)}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmp .hl{background:var(--color-primary-tint-8);border-left:2px solid var(--color-primary);border-right:2px solid var(--color-primary)}
+.cmp thead .hl{border-top:2px solid var(--color-primary);border-top-left-radius:var(--radius-sm);border-top-right-radius:var(--radius-sm)}
+.cmp tr:last-child .hl{border-bottom:2px solid var(--color-primary);border-bottom-left-radius:var(--radius-sm);border-bottom-right-radius:var(--radius-sm)}
+.cmp .yes{display:inline-flex;align-items:center;gap:6px;color:var(--color-success-text);font-weight:var(--font-weight-semibold)}
+.cmp .yes .ico{width:16px;height:16px}
+.cmpw{overflow-x:auto;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel)}
+.cmp{min-width:760px}
+.pfoot{padding:var(--space-8) 0 calc(var(--space-8) * 2);background:var(--color-page-bg);border-top:1px solid var(--color-border)}
+.pfoot .pwrap{display:flex;align-items:center;justify-content:space-between}
+.pfoot nav{display:flex;gap:var(--space-5);font-size:13px}
+.pfoot nav a{color:var(--color-text-muted);text-decoration:none}
+.pfoot nav a:hover{color:var(--color-text)}
+
+/* ---------- Console pages ---------- */
+.srv .row{margin-bottom:var(--space-3)}
+.srv .ico.lg{width:22px;height:22px;color:var(--color-primary)}
+.srv p{font-size:13px;line-height:var(--line-height-nav);color:var(--color-text-muted);margin-bottom:var(--space-4)}
+.srv .lbl{margin-bottom:6px}
+.assist{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--space-8);margin-top:var(--space-5)}
+.statusrow{display:flex;align-items:center;gap:var(--space-3);margin:var(--space-6) calc(var(--card-padding) * -1) calc(var(--card-padding) * -1);padding:var(--space-4) var(--card-padding);border-top:1px solid var(--color-border);font-size:13px;color:var(--color-text-muted)}
+.statusrow a{margin-left:auto;white-space:nowrap}
+.prompt{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-panel);font-size:13px;line-height:var(--line-height-nav)}
+.prompt+.prompt{margin-top:var(--space-3)}
+.stat{display:block}
+.stat .k{font-size:13px;color:var(--color-text-muted)}
+.stat b{display:block;margin:var(--space-1) 0 var(--space-2);font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title)}
+.chart{display:flex;align-items:flex-end;gap:var(--space-2);height:200px;margin-top:var(--space-5);padding-bottom:1px;border-bottom:1px solid var(--color-border);background:repeating-linear-gradient(to top,transparent 0,transparent 49px,var(--color-surface-alt) 49px,var(--color-surface-alt) 50px)}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0;cursor:default}
+.chart .col i{display:block;border-radius:0}
+.chart .col .dt{background:var(--color-primary-tint-25);border-radius:var(--radius-cite) var(--radius-cite) 0 0}
+.chart .col .rs{background:var(--color-primary)}
+.chart .col:hover .rs{background:var(--color-primary-hover)}
+.legend{display:flex;gap:var(--space-4);font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:var(--radius-cite);vertical-align:-1px}
+.axis{display:flex;justify-content:space-between;margin-top:var(--space-2);font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.opt{display:flex;gap:var(--space-2);align-items:flex-start;font-size:13px;line-height:var(--line-height-nav)}
+.opt+.opt{margin-top:var(--space-2)}
+.opt input{accent-color:var(--color-primary);width:16px;height:16px;margin:2px 0 0}
+.plancard{display:flex;flex-direction:column}
+.plancard.cur{border:2px solid var(--color-primary);padding:calc(var(--card-padding) - 1px)}
+.plancard .price{margin:var(--space-2) 0 var(--space-4);font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title)}
+.plancard ul{margin-bottom:var(--space-5);flex:1}
+.plancard li{display:flex;gap:var(--space-2);font-size:13px;line-height:var(--line-height-nav);color:var(--color-text-muted)}
+.plancard li+li{margin-top:var(--space-2)}
+.plancard li .ico{width:16px;height:16px;margin-top:2px;color:var(--color-success-text)}
+.plancard h3{display:flex;justify-content:space-between;align-items:center;min-height:var(--space-6);font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold)}
+.planlist li{font-size:var(--font-size-md)}
+.kv{display:grid;gap:var(--space-1)}
+
+/* ---------- Dialog, toast, screen switcher ---------- */
+.scrim{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:var(--space-4);background:rgba(0,0,0,.4)}
+.dlg{width:100%;max-width:440px;background:var(--color-surface);border-radius:var(--radius-panel);box-shadow:var(--shadow-lg);padding:var(--space-6)}
+.dlg h3{font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold);margin-bottom:var(--space-2)}
+.dlg .btns{margin-top:var(--space-5);justify-content:flex-end}
+.dlg .btns .btn{flex:0 0 auto}
+.toast{position:fixed;left:50%;bottom:var(--space-6);z-index:40;transform:translate(-50%,var(--space-4));opacity:0;pointer-events:none;padding:var(--space-2) var(--space-4);border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-surface);font-size:13px;line-height:var(--line-height-nav);box-shadow:var(--shadow);transition:opacity var(--duration-hover) var(--ease-standard),transform var(--duration-hover) var(--ease-standard)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sw{position:fixed;right:var(--space-4);bottom:var(--space-4);z-index:20}
+.sw>button{display:inline-flex;align-items:center;gap:6px;padding:var(--space-2) var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-surface);font-size:13px;font-weight:var(--font-weight-semibold);box-shadow:var(--shadow)}
+.sw>button:hover{background:var(--color-ink-soft)}
+.sw-menu{position:absolute;right:0;bottom:calc(100% + var(--space-2));width:240px;max-height:70vh;overflow:auto;padding:var(--space-2);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel);box-shadow:var(--shadow)}
+.sw-menu h4{padding:var(--space-2) var(--space-3) var(--space-1);font-size:var(--font-size-thead);line-height:var(--line-height-thead);font-weight:var(--font-weight-thead);text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted)}
+.sw-menu a{display:block;padding:6px var(--space-3);border-radius:var(--radius-sm);font-size:13px;line-height:var(--line-height-nav);color:var(--color-text);text-decoration:none}
+.sw-menu a:hover{background:var(--color-primary-tint-8);color:var(--color-primary)}
+.sw-menu a.on{background:var(--color-primary-tint-15);color:var(--color-primary);font-weight:var(--font-weight-semibold)}
+
+/* ---------- Small screens ---------- */
+@media (max-width:960px){
+  .hero .pwrap{grid-template-columns:1fr}
+  .assist{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+  .g3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .auth-card.flow{min-height:0}
+  .app{display:block}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4);overflow-x:auto;border-right:0;border-bottom:1px solid var(--color-border)}
+  .side .logo{height:30px;margin:0 var(--space-3) 0 0;flex:0 0 auto}
+  .side nav{display:flex;gap:var(--space-1)}
+  .nb{width:auto;margin:0;white-space:nowrap}
+  .side-sp,.me,.org{display:none}
+  .main{padding:var(--space-5) var(--space-4)}
+  .g2,.g2.l{grid-template-columns:minmax(0,1fr)}
+  .page-head{flex-direction:column;align-items:flex-start}
+  .pnav{padding:var(--space-3) var(--space-4)}
+  .pnav nav{display:none}
+  .pwrap{padding-left:var(--space-4);padding-right:var(--space-4)}
+  .hero .pwrap{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+  .hero h1{font-size:var(--font-size-title);line-height:var(--line-height-title)}
+  .hero .cta{flex-wrap:wrap}
+  .auth-card{padding:var(--space-6) var(--space-5)}
+  .banner{flex-wrap:wrap}
+  .banner a{margin-left:0}
+  .urlrow{flex-wrap:wrap}
+  .pfoot .pwrap{flex-direction:column;gap:var(--space-4);align-items:flex-start}
+  .pfoot nav{flex-wrap:wrap}
+  .stats .g3{gap:var(--space-5)}
+  .btns{flex-direction:column-reverse}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-shell="public" data-ctx="">
+
+<!-- Lucide-style icons: 24px grid, stroke 2, round caps -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 305 84" role="img" aria-label="Versance"><g><g><path d="M84,42c0,23.196-18.804,42-42,42S0,65.196,0,42,18.804,0,42,0s42,18.804,42,42ZM21.856,32.513c0-.981-.8-1.777-1.788-1.777s-1.788.796-1.788,1.777v17.956c0,.981.8,1.777,1.788,1.777s1.788-.796,1.788-1.777v-17.956ZM30.89,27.93c0-.981-.8-1.777-1.788-1.777s-1.788.796-1.788,1.777v27.122c0,.981.8,1.777,1.788,1.777s1.788-.796,1.788-1.777v-27.122ZM39.924,31.765c0-.981-.8-1.777-1.788-1.777s-1.788.796-1.788,1.777v19.453c0,.981.8,1.777,1.788,1.777s1.788-.796,1.788-1.777v-19.453ZM47.403,33.355h-.467c-.859,0-1.555.692-1.555,1.545v13.183c0,.853.696,1.545,1.555,1.545h.467c.859,0,1.555-.692,1.555-1.545v-13.183c0-.853-.696-1.545-1.555-1.545ZM57.992,26.714c0-.981-.8-1.777-1.788-1.777s-1.788.796-1.788,1.777v29.74c0,.981.8,1.777,1.788,1.777s1.788-.796,1.788-1.777v-29.74ZM67.025,30.642c0-.981-.8-1.777-1.788-1.777s-1.788.796-1.788,1.777v21.697c0,.981.8,1.777,1.788,1.777s1.788-.796,1.788-1.777v-21.697Z"/><polygon points="124.661 31.23 115.458 53.109 113.29 53.109 104.087 31.23 106.461 31.23 114.418 50.231 122.433 31.23 124.661 31.23"/><polygon points="142.355 51.108 142.355 53.109 127.658 53.109 127.658 31.23 141.909 31.23 141.909 33.231 129.856 33.231 129.856 41.012 140.603 41.012 140.603 42.983 129.856 42.983 129.856 51.108 142.355 51.108"/><path d="M159.958,42.763c1.088-.958,1.634-2.302,1.634-4.031s-.546-3.13-1.634-4.079c-1.088-.949-2.662-1.422-4.72-1.422h-5.523v10.969h5.523c2.058,0,3.632-.479,4.72-1.437ZM161.711,53.109l-4.75-7.032c-.534.063-1.088.093-1.661.093h-5.581v6.938h-2.198v-21.878h7.779c2.652,0,4.729.666,6.236,2,1.504,1.335,2.255,3.166,2.255,5.501,0,1.708-.412,3.151-1.231,4.329-.822,1.178-1.995,2.028-3.519,2.549l5.078,7.502h-2.404l-.003-.003Z"/><path d="M170.278,52.515c-1.416-.521-2.51-1.208-3.28-2.064l.861-1.781c.752.792,1.752,1.434,2.998,1.922,1.246.491,2.534.735,3.859.735,1.861,0,3.256-.358,4.186-1.079.931-.72,1.394-1.651,1.394-2.799,0-.874-.252-1.573-.758-2.094-.503-.521-1.125-.922-1.855-1.202-.734-.28-1.752-.588-3.059-.922-1.564-.416-2.81-.816-3.741-1.202-.931-.386-1.728-.973-2.389-1.765-.664-.792-.994-1.865-.994-3.221,0-1.106.276-2.109.831-3.016s1.407-1.63,2.552-2.172c1.149-.542,2.574-.813,4.274-.813,1.188,0,2.349.172,3.489.515,1.137.343,2.122.819,2.953,1.422l-.743,1.844c-.87-.606-1.801-1.058-2.792-1.359-.991-.301-1.958-.452-2.91-.452-1.822,0-3.192.371-4.111,1.109-.922.741-1.379,1.693-1.379,2.859,0,.874.252,1.579.758,2.109s1.137.937,1.901,1.22c.761.28,1.785.59,3.074.922,1.525.395,2.756.786,3.695,1.172.94.386,1.737.97,2.389,1.75.652.78.979,1.838.979,3.172,0,1.106-.282,2.109-.846,3.016-.564.907-1.431,1.624-2.598,2.157-1.167.53-2.604.798-4.305.798-1.543,0-3.022-.259-4.438-.78l.003-.003Z"/><path d="M199.476,45.39l-4.987-11.753-4.987,11.753h9.976-.003ZM200.277,47.264h-11.577l-2.495,5.845h-2.286l9.5-21.878h2.167l9.5,21.878h-2.316l-2.495-5.845Z"/><polygon points="225.897 31.23 225.897 53.109 224.088 53.109 210.728 35.355 210.728 53.109 208.531 53.109 208.531 31.23 210.34 31.23 223.73 48.984 223.73 31.23 225.897 31.23"/><path d="M236.126,51.858c-1.652-.958-2.95-2.287-3.889-3.986-.94-1.699-1.41-3.6-1.41-5.703s.47-4.007,1.41-5.703c.94-1.699,2.24-3.025,3.904-3.986,1.661-.958,3.522-1.437,5.581-1.437,1.543,0,2.968.271,4.274.813,1.307.542,2.416,1.335,3.325,2.374l-1.394,1.47c-1.622-1.729-3.671-2.594-6.145-2.594-1.643,0-3.137.395-4.483,1.187-1.346.792-2.401,1.874-3.162,3.251-.761,1.374-1.143,2.916-1.143,4.625s.382,3.251,1.143,4.625c.761,1.374,1.816,2.458,3.162,3.251,1.346.792,2.84,1.187,4.483,1.187,2.495,0,4.541-.874,6.145-2.624l1.394,1.47c-.909,1.042-2.025,1.838-3.341,2.392-1.316.551-2.746.829-4.289.829-2.058,0-3.914-.479-5.566-1.437v-.003Z"/><polygon points="268.707 51.108 268.707 53.109 254.011 53.109 254.011 31.23 268.261 31.23 268.261 33.231 256.209 33.231 256.209 41.012 266.955 41.012 266.955 42.983 256.209 42.983 256.209 51.108 268.707 51.108"/><path d="M272.817,52.765c-.306-.334-.461-.738-.461-1.22s.152-.88.461-1.202c.306-.322.679-.485,1.113-.485s.812.163,1.128.485c.315.322.476.723.476,1.202s-.158.886-.476,1.22c-.315.334-.694.5-1.128.5s-.806-.166-1.113-.5Z"/><path d="M293.707,45.39l-4.987-11.753-4.987,11.753h9.976-.003ZM294.507,47.264h-11.58l-2.495,5.845h-2.286l9.5-21.878h2.167l9.5,21.878h-2.316l-2.495-5.845h.003Z"/><rect x="302.758" y="31.23" width="2.198" height="21.878"/></g></g></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+<symbol id="i-bld" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+</svg>
+
+<!-- =================== PUBLIC: logged-out homepage =================== -->
+<div id="shell-public">
+ <section data-route="home" data-title="Versance MCP">
+  <header class="pnav">
+   <a href="#/" aria-label="Versance home"><svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg></a>
+   <nav aria-label="Site"><a href="#why">Why Versance</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#/" >Docs</a></nav>
+   <span class="sp"></span>
+   <a class="signin" href="#/signin">Sign in</a>
+   <a class="btn p" href="#/signup">Create account</a>
+  </header>
+
+  <div class="hero">
+   <div class="pwrap">
+    <div>
+     <span class="pill sel">For public companies, advisers and investors</span>
+     <h1>The corporate source of truth, inside your AI assistant</h1>
+     <p class="lede">Versance gives Claude, ChatGPT and Copilot the complete disclosure corpus of public companies, processed for accurate retrieval.</p>
+     <div class="cta"><a class="btn p" href="#/signup">Create account</a><a class="btn" href="#how">See how it works</a></div>
+     <p class="works">Works with Claude · ChatGPT · Microsoft Copilot</p>
+    </div>
+    <div class="card panel">
+     <div class="tabs full" role="tablist" data-tabs="hero">
+      <button role="tab" aria-selected="true" data-tab="create">Create account</button>
+      <button role="tab" aria-selected="false" data-tab="signin">Sign in</button>
+     </div>
+     <div class="panes">
+     <form data-pane="create" data-go="plan">
+      <div class="fgroup"><label class="lbl" for="h-email">Work email</label><input class="field" id="h-email" type="email" placeholder="name@company.com" required></div>
+      <div class="fgroup"><label class="lbl" for="h-pass">Password</label><input class="field" id="h-pass" type="password" minlength="12" required></div>
+      <div class="fgroup"><button class="btn p block" type="submit">Create account</button></div>
+      <p class="hint">Next you'll choose a plan, then add Versance to your assistant. By continuing you agree to the <a href="#/">Terms</a> and <a href="#/">Privacy Policy</a>.</p>
+     </form>
+     <form data-pane="signin" data-go="setup" hidden>
+      <div class="fgroup"><label class="lbl" for="h-email2">Work email</label><input class="field" id="h-email2" type="email" placeholder="name@company.com" required></div>
+      <div class="fgroup"><div class="lbl-row"><label class="lbl" for="h-pass2">Password</label><a href="#/forgot">Forgot password?</a></div><input class="field" id="h-pass2" type="password" required></div>
+      <div class="fgroup"><button class="btn p block" type="submit">Sign in</button></div>
+      <p class="hint">New to Versance? <a href="#/signup">Create an account</a></p>
+     </form>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="pwrap stats"><div class="g3">
+   <div><b>94%</b><span>correct with the Data MCP</span></div>
+   <div><b>99%</b><span>correct with the Reasoning MCP</span></div>
+   <div><b>300</b><span>disclosure questions tested [add method and date]</span></div>
+  </div></div>
+
+  <div class="pwrap sect feat" id="why">
+   <h2>Deep data, not just raw filings</h2>
+   <div class="g3">
+    <div class="card"><svg class="ico"><use href="#i-layers"/></svg><h3>The full disclosure corpus</h3><p>Filings, earnings calls, news, presentations and website copy in one place, so answers aren't built on a partial picture.</p></div>
+    <div class="card"><svg class="ico"><use href="#i-db"/></svg><h3>Processed for AI retrieval</h3><p>Charts, tables and maps inside documents are analyzed and made searchable, and everything is date-stamped.</p></div>
+    <div class="card"><svg class="ico"><use href="#i-spark"/></svg><h3>Reasoning built in</h3><p>Add the Reasoning MCP when accuracy matters most. Same data, with a reasoning engine on top.</p></div>
+   </div>
+  </div>
+
+  <div class="pwrap sect how" id="how">
+   <h2>Up and running in three steps</h2>
+   <div class="g3">
+    <div><span class="num-c">1</span><h3>Create an account and choose a plan</h3><p>Pick the Data MCP, the Reasoning MCP, or both.</p></div>
+    <div><span class="num-c">2</span><h3>Add the server to your assistant</h3><p>Paste one URL into Claude, ChatGPT or Copilot Studio and sign in once.</p></div>
+    <div><span class="num-c">3</span><h3>Ask about any covered company</h3><p>Get answers grounded in the company's own disclosures.</p></div>
+   </div>
+  </div>
+
+  <div class="pwrap sect" id="compare">
+   <h2>Choose what you need</h2>
+   <p class="muted">Start with the data, add reasoning when you want maximum accuracy.</p>
+   <div class="cmpw"><table class="cmp">
+    <thead><tr>
+     <th></th>
+     <th><span class="nm">Data MCP</span><span class="price">[price]</span><a class="btn o block" href="#/signup">Get started</a></th>
+     <th class="hl"><span class="nm">Data + Reasoning <span class="st sel">Most accurate</span></span><span class="price">[price]</span><a class="btn p block" href="#/signup">Get started</a></th>
+     <th><span class="nm">Reasoning MCP</span><span class="price">[price]</span><a class="btn o block" href="#/signup">Get started</a></th>
+    </tr></thead>
+    <tbody>
+     <tr><th>Full disclosure corpus</th><td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td><td class="hl"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td><td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td></tr>
+     <tr><th>Images, charts and tables processed for AI</th><td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td><td class="hl"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td><td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td></tr>
+     <tr><th>Built-in reasoning</th><td class="muted">Not included</td><td class="hl"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td><td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td></tr>
+     <tr><th>Accuracy on our 300-question test</th><td>94%</td><td class="hl">99%</td><td>99%</td></tr>
+     <tr><th>Reasoning token allowance</th><td class="muted">None needed</td><td class="hl">[allowance]</td><td>[allowance]</td></tr>
+     <tr><th>Works in Claude, ChatGPT and Copilot</th><td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td><td class="hl"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td><td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Included</span></td></tr>
+     <tr><th>Team seats</th><td>[n]</td><td class="hl">[n]</td><td>[n]</td></tr>
+    </tbody>
+   </table></div>
+   <p class="hint" style="margin-top:var(--space-4)">Accuracy from an internal test of 300 disclosure questions. [Link to methodology before publishing.]</p>
+  </div>
+
+  <footer class="pfoot"><div class="pwrap">
+   <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
+   <nav aria-label="Footer"><a href="#/">Docs</a><a href="#/">Setup guides</a><a href="#/">Privacy</a><a href="#/">Terms</a><a href="#/">Contact</a></nav>
+  </div></footer>
+ </section>
+</div>
+
+<!-- =================== AUTH: sign in, create account, plan, consent =================== -->
+<div id="shell-auth">
+
+ <section data-route="signin" data-title="Sign in" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="auth-card flow">
+   <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
+   <h1>Sign in to continue</h1>
+   <div class="note" data-ctx-only><p>Claude is asking to connect to <b>Versance Data</b>. Sign in, then approve access.</p></div>
+   <form data-go="consent">
+    <div class="fgroup"><label class="lbl" for="s-email">Work email</label><input class="field" id="s-email" type="email" placeholder="name@company.com" required></div>
+    <div class="fgroup"><div class="lbl-row"><label class="lbl" for="s-pass">Password</label><a data-link="forgot" href="#/forgot">Forgot password?</a></div><input class="field" id="s-pass" type="password" required></div>
+    <div class="fgroup"><button class="btn p block" type="submit">Sign in</button></div>
+   </form>
+   <div class="or">or</div>
+   <button class="btn block" type="button" data-toast="Single sign-on would hand off to your identity provider here.">Continue with single sign-on</button>
+   <p class="auth-foot">New to Versance? <a data-link="signup" href="#/signup">Create an account</a><br><span class="small" data-ctx-only>You'll return to claude.ai after you approve access.</span></p>
+  </div>
+ </section>
+
+ <section data-route="signup" data-title="Create account" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="auth-card flow">
+   <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
+   <h1>Create your account</h1>
+   <ol class="stepper" aria-label="Progress">
+    <li class="cur"><span class="n">1</span>Account</li><li><span class="n">2</span>Plan</li><li><span class="n">3</span><span data-ctx-only>Approve</span><span data-noctx-only>Set up</span></li>
+   </ol>
+   <div class="note" data-ctx-only><p>Claude is asking to connect to <b>Versance Data</b>. We'll bring you back to approve it after you choose a plan.</p></div>
+   <form data-go="plan">
+    <div class="fgroup"><label class="lbl" for="c-name">Full name</label><input class="field" id="c-name" type="text" autocomplete="name" required></div>
+    <div class="fgroup"><label class="lbl" for="c-email">Work email</label><input class="field" id="c-email" type="email" placeholder="name@company.com" required></div>
+    <div class="fgroup"><label class="lbl" for="c-co">Company</label><input class="field" id="c-co" type="text" required></div>
+    <div class="fgroup"><label class="lbl" for="c-pass">Password</label><input class="field" id="c-pass" type="password" minlength="12" required><p class="hint">At least 12 characters.</p></div>
+    <div class="fgroup"><label class="check"><input type="checkbox" required><span>I agree to the <a href="#/">Terms</a> and <a href="#/">Privacy Policy</a></span></label></div>
+    <div class="fgroup" style="margin-top:var(--space-5)"><button class="btn p block" type="submit">Create account and continue</button></div>
+   </form>
+   <p class="auth-foot">Already have an account? <a data-link="signin" href="#/signin">Sign in</a><br><span class="small">We'll email a link to verify your address.</span></p>
+  </div>
+ </section>
+
+ <section data-route="plan" data-title="Choose a plan" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="auth-card flow">
+   <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
+   <h1><span data-ctx-only>Choose a plan to connect Claude</span><span data-noctx-only>Choose a plan</span></h1>
+   <ol class="stepper" aria-label="Progress">
+    <li class="done"><span class="n"><svg class="ico"><use href="#i-check"/></svg></span>Account</li><li class="cur"><span class="n">2</span>Plan</li><li><span class="n">3</span><span data-ctx-only>Approve</span><span data-noctx-only>Set up</span></li>
+   </ol>
+   <div class="who"><div><span>Signed in as</span><b>maya.ortiz@haldencapital.example · Halden Capital</b></div><a href="#/signin" data-link="signin">Not you?</a></div>
+   <div class="tile warn" data-ctx-only><svg class="ico"><use href="#i-alert"/></svg><p>Your account doesn't have an active plan yet, so Claude can't use <b>Versance Data</b> until you choose one.</p></div>
+   <p class="lbl" id="plans-l">Plans that include Versance Data</p>
+   <div role="radiogroup" aria-labelledby="plans-l">
+    <label class="planopt"><input type="radio" name="plan" checked><span class="grow"><b>Data <em style="font-style:normal">[price]</em></b><span>Data MCP · [seats]</span></span></label>
+    <label class="planopt"><input type="radio" name="plan"><span class="grow"><b>Data + Reasoning <em style="font-style:normal">[price]</em></b><span>Data and Reasoning MCP · [allowance]</span></span></label>
+    <label class="planopt"><input type="radio" name="plan"><span class="grow"><b>Free trial, if offered <em style="font-style:normal">[price]</em></b><span>[Trial limits and length]</span></span></label>
+   </div>
+   <div class="fine" style="margin-top:var(--space-4)"><span data-ctx-only>After checkout you'll come back to this request from <b>claude.ai</b> and can approve access. Your request is kept for [n] minutes.</span><span data-noctx-only>After checkout you'll land on the setup page, where you can add Versance to your assistant.</span></div>
+   <div class="btns"><a class="btn" href="#/" data-link="home">Cancel</a><button class="btn p grow" type="button" data-next="afterplan">Continue to checkout</button></div>
+  </div>
+ </section>
+
+ <section data-route="consent" data-title="Approve access" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="auth-card flow">
+   <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
+   <ol class="stepper" aria-label="Progress" data-from-only>
+    <li class="done"><span class="n"><svg class="ico"><use href="#i-check"/></svg></span>Account</li><li class="done"><span class="n"><svg class="ico"><use href="#i-check"/></svg></span>Plan</li><li class="cur"><span class="n">3</span>Approve</li>
+   </ol>
+   <h1>Claude wants to connect to Versance Data</h1>
+   <p class="sub">Approving lets Claude use the Data MCP on your behalf.</p>
+   <div class="who"><div><span>Signed in as</span><b>maya.ortiz@haldencapital.example · Halden Capital</b></div><a href="#/signin?ctx=claude" data-link="signin">Not you?</a></div>
+   <div class="perm yes"><h3>Claude will be able to</h3><ul>
+    <li class="yes"><svg class="ico"><use href="#i-check"/></svg>Search and read disclosure documents for covered companies</li>
+    <li class="yes"><svg class="ico"><use href="#i-check"/></svg>Retrieve processed filings, calls, decks, website copy and images</li></ul></div>
+   <div class="perm no"><h3>Claude will not be able to</h3><ul>
+    <li class="no"><svg class="ico"><use href="#i-x"/></svg>Change your account, plan or billing</li>
+    <li class="no"><svg class="ico"><use href="#i-x"/></svg>See other people's accounts or activity</li></ul></div>
+   <div class="fine">After you approve, you'll return to <b>claude.ai</b>. You can revoke access any time under Connections.</div>
+   <div class="btns"><a class="btn" href="#/" data-link="home">Cancel</a><a class="btn p" href="#/approved?ctx=claude">Approve</a></div>
+  </div>
+ </section>
+
+ <section data-route="approved" data-title="Access approved" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="auth-card" style="text-align:center">
+   <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
+   <div class="big-check"><svg class="ico"><use href="#i-check"/></svg></div>
+   <h1>Claude is connected to Versance Data</h1>
+   <p class="sub">You can close this tab and return to Claude, or open your connections to see what's active.</p>
+   <div class="btns" style="justify-content:center"><a class="btn p" href="#/connections">Go to Connections</a><button class="btn" type="button" data-toast="This would return you to claude.ai.">Return to Claude</button></div>
+  </div>
+ </section>
+
+ <section data-route="forgot" data-title="Reset password" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="auth-card">
+   <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
+   <h1>Reset your password</h1>
+   <p class="sub">Enter your work email and we'll send you a link to choose a new password.</p>
+   <form id="forgot-form">
+    <div class="fgroup"><label class="lbl" for="f-email">Work email</label><input class="field" id="f-email" type="email" placeholder="name@company.com" required></div>
+    <div class="fgroup"><button class="btn p block" type="submit">Send reset link</button></div>
+   </form>
+   <div class="tile" id="forgot-done" hidden><svg class="ico" style="color:var(--color-success-text)"><use href="#i-ok"/></svg><p>If that address has a Versance account, a reset link is on its way. It expires in [n] minutes.</p></div>
+   <p class="auth-foot"><a data-link="signin" href="#/signin">Back to sign in</a></p>
+  </div>
+ </section>
+</div>
+
+<!-- =================== CONSOLE =================== -->
+<div id="shell-console" class="app">
+ <aside class="side">
+  <a href="#/setup" aria-label="Versance"><svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg></a>
+  <nav aria-label="Console">
+   <a class="nb" href="#/setup" data-nav="setup"><svg class="ico"><use href="#i-plug"/></svg>Setup</a>
+   <a class="nb" href="#/connections" data-nav="connections"><svg class="ico"><use href="#i-link"/></svg>Connections</a>
+   <a class="nb" href="#/usage" data-nav="usage"><svg class="ico"><use href="#i-chart"/></svg>Usage</a>
+   <a class="nb" href="#/team" data-nav="team"><svg class="ico"><use href="#i-users"/></svg>Team</a>
+   <a class="nb" href="#/billing" data-nav="billing"><svg class="ico"><use href="#i-card"/></svg>Billing</a>
+  </nav>
+  <div class="side-sp"></div>
+  <button class="org" type="button" data-toast="Account switcher: Halden Capital is your only organization."><svg class="ico"><use href="#i-bld"/></svg><b>Halden Capital</b><svg class="ico"><use href="#i-updown"/></svg></button>
+  <p class="me">Maya Ortiz · Owner</p>
+ </aside>
+
+ <main class="main"><div class="wrap">
+
+  <!-- Setup -->
+  <section data-route="setup" data-title="Setup">
+   <div class="page-head"><div><h1 class="title">Connect Versance to your AI assistant</h1><p>Add the two MCP servers once. After that, ask about any covered company's disclosures directly in your assistant.</p></div></div>
+   <div class="g2 srv">
+    <div class="card"><div class="ct-row"><div class="row"><svg class="ico lg"><use href="#i-db"/></svg><h2 class="ct">Data MCP</h2></div><span class="st ok">In your plan</span></div>
+     <p>The full disclosure corpus, processed for AI retrieval: filings, calls, decks, website copy and images.</p>
+     <label class="lbl">Server URL</label>
+     <div class="urlrow"><code class="code">https://mcp.versance.example/data</code><button class="btn p" type="button" data-copy="https://mcp.versance.example/data">Copy</button></div></div>
+    <div class="card"><div class="ct-row"><div class="row"><svg class="ico lg"><use href="#i-spark"/></svg><h2 class="ct">Reasoning MCP</h2></div><span class="st ok">In your plan</span></div>
+     <p>The same data with built-in reasoning for higher accuracy. Uses your token allowance.</p>
+     <label class="lbl">Server URL</label>
+     <div class="urlrow"><code class="code">https://mcp.versance.example/reasoning</code><button class="btn p" type="button" data-copy="https://mcp.versance.example/reasoning">Copy</button></div></div>
+   </div>
+   <div class="card" style="margin-top:var(--space-4)">
+    <h2 class="ct" style="margin-bottom:var(--space-4)">Add them to your assistant</h2>
+    <div class="tabs" role="tablist" data-tabs="assist">
+     <button role="tab" aria-selected="true" data-tab="claude">Claude</button>
+     <button role="tab" aria-selected="false" data-tab="chatgpt">ChatGPT</button>
+     <button role="tab" aria-selected="false" data-tab="copilot">Copilot Studio</button>
+     <button role="tab" aria-selected="false" data-tab="other">Other client</button>
+    </div>
+    <div class="assist">
+     <div>
+      <ol class="steps" data-pane="claude">
+       <li><span class="num-c">1</span><div><b>Open connectors</b><p>Settings, then Connectors, then Add custom connector. Use web or desktop; connectors you add then work on mobile too.</p></div></li>
+       <li><span class="num-c">2</span><div><b>Paste the server URL</b><p>Name it Versance Data. Leave the OAuth client fields blank.</p></div></li>
+       <li><span class="num-c">3</span><div><b>Click Connect</b><p>Sign in to Versance and approve access.</p></div></li>
+       <li><span class="num-c">4</span><div><b>Repeat for the Reasoning MCP</b><p>Add it as a second connector with its own URL.</p></div></li>
+      </ol>
+      <ol class="steps" data-pane="chatgpt" hidden>
+       <li><span class="num-c">1</span><div><b>Turn on developer mode</b><p>Settings, then Connectors, then Advanced. Custom connectors need a plan that supports them.</p></div></li>
+       <li><span class="num-c">2</span><div><b>Create a connector</b><p>Name it Versance Data and paste the server URL. Choose OAuth when asked how to authenticate.</p></div></li>
+       <li><span class="num-c">3</span><div><b>Sign in and approve</b><p>You'll be sent to Versance to approve access, then back to ChatGPT.</p></div></li>
+       <li><span class="num-c">4</span><div><b>Repeat for the Reasoning MCP</b><p>Create a second connector with its own URL.</p></div></li>
+      </ol>
+      <ol class="steps" data-pane="copilot" hidden>
+       <li><span class="num-c">1</span><div><b>Open your agent's tools</b><p>In Copilot Studio, open the agent, then Tools, then Add a tool.</p></div></li>
+       <li><span class="num-c">2</span><div><b>Add an MCP server</b><p>Paste the server URL and choose OAuth 2.0 as the authentication type.</p></div></li>
+       <li><span class="num-c">3</span><div><b>Create the connection</b><p>Sign in to Versance and approve access.</p></div></li>
+       <li><span class="num-c">4</span><div><b>Repeat for the Reasoning MCP</b><p>Add it as a second tool with its own URL.</p></div></li>
+      </ol>
+      <ol class="steps" data-pane="other" hidden>
+       <li><span class="num-c">1</span><div><b>Check for MCP support</b><p>Any client that supports remote MCP servers over HTTP can connect.</p></div></li>
+       <li><span class="num-c">2</span><div><b>Use OAuth if you can</b><p>Paste the server URL and let the client start the sign-in.</p></div></li>
+       <li><span class="num-c">3</span><div><b>Or use an API key</b><p>For clients that can't use OAuth, create a key under Connections and send it as a bearer token. Never put it in a URL.</p></div></li>
+      </ol>
+     </div>
+     <div class="note"><h3>On a team or enterprise plan?</h3><p>Adding a connector usually needs an organization owner or admin. Send them the steps for this tab.</p><button class="btn o" type="button" data-toast="Setup guide sent to your admin (demo).">Send setup guide to my admin</button></div>
+    </div>
+    <div class="statusrow"><span class="dot pulse"></span>Waiting for your first connection. This page updates automatically.<a href="#/connections">Preview the connected state</a></div>
+   </div>
+  </section>
+
+  <!-- Connections -->
+  <section data-route="connections" data-title="Connections">
+   <div class="page-head"><div><h1 class="title">Connections</h1><p>See which assistants are connected to Versance and who connected them. Revoke access at any time.</p></div></div>
+   <div class="banner" style="margin-bottom:var(--space-4)"><svg class="ico"><use href="#i-ok"/></svg><div><b>Claude is connected to Versance Data</b><span>Connected just now. Try one of the prompts below.</span></div><a href="#/setup">Set up the Reasoning MCP</a></div>
+   <div class="g2">
+    <div class="card"><h2 class="ct" style="margin-bottom:var(--space-4)">Try it</h2>
+     <div class="prompt"><span>Summarize the risks Meridian Biologics disclosed in its latest annual filing.</span><button class="btn sm" type="button" data-copy="Summarize the risks Meridian Biologics disclosed in its latest annual filing.">Copy</button></div>
+     <div class="prompt"><span>What did Meridian Biologics say about margins on its most recent earnings call?</span><button class="btn sm" type="button" data-copy="What did Meridian Biologics say about margins on its most recent earnings call?">Copy</button></div>
+     <div class="prompt"><span>Compare how Meridian Biologics and Northfield Devices describe supply chain risk on their websites.</span><button class="btn sm" type="button" data-copy="Compare how Meridian Biologics and Northfield Devices describe supply chain risk on their websites.">Copy</button></div>
+    </div>
+    <div class="stack">
+     <div class="card"><h2 class="ct" style="margin-bottom:var(--space-4)">Reasoning MCP usage</h2>
+      <div class="bar" role="progressbar" aria-valuenow="36" aria-valuemin="0" aria-valuemax="100" aria-label="Reasoning token use"><i style="width:36%"></i></div>
+      <p class="muted" style="margin:var(--space-3) 0 var(--space-2)">1.8M of [allowance] tokens this period. Resets Dec 17.</p>
+      <a href="#/billing">Top up or change plan</a></div>
+     <div class="card"><h2 class="ct" style="margin-bottom:var(--space-2)">Coverage</h2>
+      <p class="muted" style="margin-bottom:var(--space-3)">Full-corpus processing is still rolling out. Check whether a company is fully indexed.</p>
+      <form class="row" id="cov-form"><input class="field" id="cov-q" placeholder="Company name or ticker" aria-label="Company name or ticker" required><button class="btn p" type="submit">Check</button></form>
+      <p class="hint" id="cov-out" hidden></p></div>
+    </div>
+   </div>
+   <div class="card" style="margin-top:var(--space-4)">
+    <h2 class="ct" style="margin-bottom:var(--space-4)">Active connections</h2>
+    <div class="tblw"><table class="tbl" id="conn-tbl"><thead><tr><th>Client</th><th>Person</th><th>Server</th><th>Last used</th><th></th></tr></thead><tbody>
+     <tr><td>Claude</td><td>maya.ortiz@haldencapital.example</td><td>Versance Data</td><td>Just now</td><td class="r"><button class="btn sm danger" type="button" data-revoke="Claude">Revoke</button></td></tr>
+     <tr><td>ChatGPT</td><td>jon.park@haldencapital.example</td><td>Versance Data</td><td>2 days ago</td><td class="r"><button class="btn sm danger" type="button" data-revoke="ChatGPT">Revoke</button></td></tr>
+    </tbody></table></div>
+    <div class="row sb" style="margin-top:var(--space-5);padding-top:var(--space-5);border-top:1px solid var(--color-surface-alt)">
+     <div><b>API keys</b><p class="small muted">For clients that can't use OAuth. Shown once, revocable, never put in a URL.</p></div>
+     <button class="btn" type="button" data-open="key-dlg"><svg class="ico"><use href="#i-key"/></svg>Create key</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- Usage -->
+  <section data-route="usage" data-title="Usage">
+   <div class="page-head"><div><h1 class="title">Usage</h1><p>See what your team is using across both MCP servers.</p></div>
+    <div class="period"><label class="lbl" for="period">Period</label><div class="selw" style="min-width:180px"><select class="field" id="period"><option>Current period</option><option>Previous period</option><option>Last 90 days</option></select><svg class="ico"><use href="#i-chev"/></svg></div></div></div>
+   <div class="g3">
+    <div class="card stat"><span class="k">Reasoning tokens used</span><b>1.8M</b><div class="bar"><i style="width:36%"></i></div><p class="small muted" style="margin-top:var(--space-2)">of [allowance]. Resets Dec 17.</p></div>
+    <div class="card stat"><span class="k">Data MCP requests</span><b>3,412</b><p class="small muted">This period</p></div>
+    <div class="card stat"><span class="k">Active people</span><b>3</b><p class="small muted">of [seats] seats</p></div>
+   </div>
+   <div class="card" style="margin-top:var(--space-4)">
+    <div class="ct-row"><h2 class="ct">Daily usage</h2><div class="legend"><span><i style="background:var(--color-primary)"></i>Reasoning</span><span><i style="background:var(--color-primary-tint-25)"></i>Data</span></div></div>
+    <div class="chart" id="chart" role="img" aria-label="Stacked bar chart of daily reasoning and data usage, November 17 to November 30"></div>
+    <div class="axis"><span>Nov 17</span><span>Sample data</span><span>Nov 30</span></div>
+   </div>
+   <div class="g2 l" style="margin-top:var(--space-4)">
+    <div class="card"><h2 class="ct" style="margin-bottom:var(--space-3)">By person</h2>
+     <div class="tblw"><table class="tbl"><thead><tr><th>Person</th><th class="r">Reasoning tokens</th><th class="r">Data requests</th></tr></thead><tbody>
+      <tr><td>maya.ortiz@haldencapital.example</td><td class="r num">1,120,400</td><td class="r num">1,985</td></tr>
+      <tr><td>jon.park@haldencapital.example</td><td class="r num">642,900</td><td class="r num">1,204</td></tr>
+      <tr><td>API key: research-notebook</td><td class="r num">48,200</td><td class="r num">223</td></tr></tbody></table></div></div>
+    <div class="card"><h2 class="ct" style="margin-bottom:var(--space-4)">Alerts and limits</h2>
+     <div class="row sb" style="align-items:flex-start"><span id="al-l" style="font-size:13px;line-height:var(--line-height-nav)">Email account owners at [80]% of the allowance</span><button class="tog" role="switch" aria-checked="true" aria-labelledby="al-l" type="button"></button></div>
+     <p class="lbl" style="margin:var(--space-5) 0 var(--space-2)" id="run-l">When the allowance runs out</p>
+     <div role="radiogroup" aria-labelledby="run-l">
+      <label class="opt"><input type="radio" name="run" checked><span>Pause the Reasoning MCP and show a top-up link in the assistant</span></label>
+      <label class="opt"><input type="radio" name="run"><span>Keep going and bill overage at [rate]</span></label></div>
+     <button class="btn p" type="button" style="margin-top:var(--space-5)" data-toast="Alert settings saved.">Save</button></div>
+   </div>
+  </section>
+
+  <!-- Team -->
+  <section data-route="team" data-title="Team">
+   <div class="page-head"><div><h1 class="title">Team</h1><p>4 of [seats] seats used. Each person signs in to Versance with their own account when they connect.</p></div></div>
+   <div class="card"><h2 class="ct" style="margin-bottom:var(--space-4)">Invite people</h2>
+    <form id="invite-form" class="row" style="align-items:flex-end;flex-wrap:wrap">
+     <div style="flex:1;min-width:220px"><label class="lbl" for="inv-e">Email address</label><input class="field" id="inv-e" type="email" placeholder="name@company.com" required></div>
+     <div style="width:160px"><label class="lbl" for="inv-r">Role</label><div class="selw"><select class="field" id="inv-r"><option>Member</option><option>Admin</option><option>Owner</option></select><svg class="ico"><use href="#i-chev"/></svg></div></div>
+     <button class="btn p" type="submit" style="padding:var(--space-3) var(--space-4)">Send invite</button></form>
+    <p class="hint" style="margin-top:var(--space-3)">Invites include setup steps for each assistant. Members don't need to add the servers themselves if an admin has already done it.</p></div>
+   <div class="card" style="margin-top:var(--space-4)"><h2 class="ct" style="margin-bottom:var(--space-3)">Members</h2>
+    <div class="tblw"><table class="tbl" id="mem-tbl"><thead><tr><th>Person</th><th>Role</th><th>Assistant status</th><th>Last active</th><th></th></tr></thead><tbody>
+     <tr><td>maya.ortiz@haldencapital.example</td><td>Owner</td><td><span class="st ok">Connected to Claude</span></td><td>Just now</td><td class="r"><button class="btn sm" type="button" data-toast="Manage member (demo).">Manage</button></td></tr>
+     <tr><td>jon.park@haldencapital.example</td><td>Member</td><td><span class="st ok">Connected to ChatGPT</span></td><td>2 days ago</td><td class="r"><button class="btn sm" type="button" data-toast="Manage member (demo).">Manage</button></td></tr>
+     <tr><td>priya.nair@haldencapital.example</td><td>Member</td><td><span class="st warn">Signed up, not connected</span></td><td>5 days ago</td><td class="r"><button class="btn sm" type="button" data-toast="Reminder sent to priya.nair@haldencapital.example.">Send reminder</button></td></tr>
+     <tr><td>sam.lee@haldencapital.example</td><td>Member</td><td><span class="st idle">Invited</span></td><td class="muted">&mdash;</td><td class="r"><button class="btn sm" type="button" data-toast="Invite resent to sam.lee@haldencapital.example.">Resend invite</button></td></tr>
+    </tbody></table></div></div>
+   <div class="g2" style="margin-top:var(--space-4)">
+    <div class="note"><h3>Who adds the connector?</h3><p>In most assistants an owner or admin adds the servers once for the whole organization. Members then click Connect and sign in.</p><button class="btn o" type="button" data-copy="Hi, to use Versance in your assistant, open its connector settings, click Connect on Versance Data and sign in with your work email.">Copy member instructions</button></div>
+    <div class="card"><h2 class="ct" style="margin-bottom:var(--space-2)">Single sign-on</h2><p class="muted" style="margin-bottom:var(--space-3)">Let people connect with your identity provider instead of a Versance password.</p><button class="btn" type="button" data-toast="SSO setup is part of the Enterprise plan.">Set up SSO</button></div>
+   </div>
+  </section>
+
+  <!-- Billing -->
+  <section data-route="billing" data-title="Billing">
+   <div class="page-head"><div><h1 class="title">Billing</h1><p>Your plan, payment method and invoices.</p></div></div>
+   <div class="card"><div class="row sb" style="align-items:flex-start;flex-wrap:wrap">
+    <div class="kv"><span class="muted">Current plan</span>
+     <div style="display:flex;gap:var(--space-3);align-items:baseline;flex-wrap:wrap"><h2 class="ct" style="font-size:var(--font-size-title);line-height:var(--line-height-title)">Data + Reasoning</h2><span class="muted">[price] per [period]</span></div>
+     <ul class="planlist" style="margin-top:var(--space-2)"><li>Data MCP: included</li><li>Reasoning MCP: [allowance] tokens per period</li><li>[seats] seats</li></ul>
+     <p class="small muted" style="margin-top:var(--space-2)">Renews Dec 17, 2026. Cancel any time.</p></div>
+    <div class="row"><button class="btn" type="button" data-toast="Top-up checkout would open here.">Top up tokens</button><button class="btn p" type="button" data-scroll="plans">Change plan</button></div></div></div>
+   <h2 class="ct" id="plans" style="margin:var(--space-6) 0 var(--space-3)">Plans</h2>
+   <div class="g3">
+    <div class="card plancard"><h3>Data</h3><p class="price">[price]</p><ul><li><svg class="ico"><use href="#i-check"/></svg>Data MCP</li><li><svg class="ico"><use href="#i-check"/></svg>[Seats]</li><li><svg class="ico"><use href="#i-check"/></svg>[Feature]</li></ul><button class="btn block" type="button" data-toast="Plan change would start here.">Choose</button></div>
+    <div class="card plancard cur"><h3>Data + Reasoning <span class="st sel">Current</span></h3><p class="price">[price]</p><ul><li><svg class="ico"><use href="#i-check"/></svg>Data and Reasoning MCP</li><li><svg class="ico"><use href="#i-check"/></svg>[Token allowance]</li><li><svg class="ico"><use href="#i-check"/></svg>[Seats]</li></ul><button class="btn block" type="button" disabled style="background:var(--color-surface-alt);cursor:default;color:var(--color-text-muted)">Your plan</button></div>
+    <div class="card plancard"><h3>Enterprise</h3><p class="price">Contact us</p><ul><li><svg class="ico"><use href="#i-check"/></svg>Everything in Data + Reasoning</li><li><svg class="ico"><use href="#i-check"/></svg>[SSO and audit log]</li><li><svg class="ico"><use href="#i-check"/></svg>[Support level]</li></ul><button class="btn block" type="button" data-toast="Sales would be in touch (demo).">Contact us</button></div>
+   </div>
+   <div class="g2" style="margin-top:var(--space-4)">
+    <div class="card"><h2 class="ct" style="margin-bottom:var(--space-2)">Payment method</h2><p class="muted" style="margin-bottom:var(--space-3)">Visa ending 4242, expires 08/28</p><button class="btn" type="button" data-toast="This would open the billing portal.">Update in billing portal</button></div>
+    <div class="card"><h2 class="ct" style="margin-bottom:var(--space-2)">Billing contact</h2><p class="muted" style="margin-bottom:var(--space-3)">accounts@haldencapital.example</p><button class="btn" type="button" data-toast="Edit contact (demo).">Edit contact</button></div>
+   </div>
+   <div class="card" style="margin-top:var(--space-4)"><h2 class="ct" style="margin-bottom:var(--space-3)">Invoices</h2>
+    <div class="tblw"><table class="tbl"><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>
+     <tr><td>Nov 17, 2026</td><td>Data + Reasoning, monthly</td><td>[amount]</td><td><span class="st ok">Paid</span></td><td class="r"><a href="#/billing" data-toast="Downloading invoice (demo).">Download PDF</a></td></tr>
+     <tr><td>Nov 9, 2026</td><td>Token top-up</td><td>[amount]</td><td><span class="st ok">Paid</span></td><td class="r"><a href="#/billing" data-toast="Downloading invoice (demo).">Download PDF</a></td></tr>
+    </tbody></table></div></div>
+  </section>
+
+ </div></main>
+</div>
+
+<!-- Dialog: create API key -->
+<div class="scrim" id="key-dlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="kd-t">
+ <h3 id="kd-t">Create API key</h3>
+ <div id="kd-1"><p class="muted" style="margin-bottom:var(--space-4)">For clients that can't use OAuth. The key is shown once, so copy it somewhere safe.</p>
+  <label class="lbl" for="kd-n">Key name</label><input class="field" id="kd-n" placeholder="research-notebook">
+  <div class="btns"><button class="btn" type="button" data-close>Cancel</button><button class="btn p" type="button" id="kd-make">Create key</button></div></div>
+ <div id="kd-2" hidden><p class="muted" style="margin-bottom:var(--space-3)">Copy this key now. You won't be able to see it again.</p>
+  <div class="urlrow"><code class="code">vsk_demo_3f9a1c7e52b04d8aa6e1</code><button class="btn p" type="button" data-copy="vsk_demo_3f9a1c7e52b04d8aa6e1">Copy</button></div>
+  <div class="btns"><button class="btn" type="button" data-close>Done</button></div></div>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Mockup screen switcher (prototype chrome, not part of the product) -->
+<div class="sw" id="sw">
+ <div class="sw-menu" id="sw-menu" hidden>
+  <h4>Public</h4><a href="#/">Logged-out homepage</a>
+  <h4>Connect flow (from Claude)</h4>
+  <a href="#/signin?ctx=claude">Sign in</a><a href="#/signup?ctx=claude">Create account</a><a href="#/plan?ctx=claude">Choose a plan</a><a href="#/consent?ctx=claude">Consent</a><a href="#/consent?ctx=claude&from=signup">Consent (new account)</a><a href="#/approved?ctx=claude">Approved</a><a href="#/forgot?ctx=claude">Forgot password</a>
+  <h4>Console</h4>
+  <a href="#/setup">Setup</a><a href="#/connections">Connections</a><a href="#/usage">Usage</a><a href="#/team">Team</a><a href="#/billing">Billing</a>
+ </div>
+ <button type="button" id="sw-btn" aria-expanded="false" aria-controls="sw-menu"><svg class="ico sm"><use href="#i-layers"/></svg>Mockup screens</button>
+</div>
+
+<script>
+(function(){
+  var ROUTES={home:'public',signin:'auth',signup:'auth',plan:'auth',consent:'auth',approved:'auth',forgot:'auth',setup:'console',connections:'console',usage:'console',team:'console',billing:'console'};
+  var ctx='',from='';
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* router */
+  function parse(){var h=location.hash.replace(/^#\/?/,'');var p=h.split('?');var r=p[0];var q=new URLSearchParams(p[1]||'');if(!ROUTES[r]){r='home'}return{route:r,q:q}}
+  function render(){
+    var s=parse();ctx=s.q.get('ctx')||'';from=s.q.get('from')||'';
+    document.body.dataset.shell=ROUTES[s.route];document.body.dataset.ctx=ctx;
+    $$('[data-route]').forEach(function(el){el.hidden=el.dataset.route!==s.route});
+    $$('[data-ctx-only]').forEach(function(el){el.hidden=!ctx});
+    $$('[data-noctx-only]').forEach(function(el){el.hidden=!!ctx});
+    $$('[data-from-only]').forEach(function(el){el.hidden=from!=='signup'});
+    $$('[data-link]').forEach(function(a){var t=a.dataset.link;a.setAttribute('href','#/'+(t==='home'?'':t)+(ctx&&t!=='home'?'?ctx='+ctx:''))});
+    $$('[data-nav]').forEach(function(a){var on=a.dataset.nav===s.route;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    $$('#sw-menu a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#/'))});
+    var sec=$('[data-route="'+s.route+'"]');var tl=sec&&sec.dataset.title;document.title=(tl&&tl!=='Versance MCP'?tl+' · ':'')+'Versance MCP';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',render);
+
+  /* anchors on the homepage (#why, #how, #compare) scroll instead of routing */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');
+    if(h==='#why'||h==='#how'||h==='#compare'){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth'});return}
+    if(a.dataset.toast){toast(a.dataset.toast)}
+  });
+
+  /* toast */
+  var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2400)}
+  document.addEventListener('click',function(e){var b=e.target.closest('button[data-toast]');if(b)toast(b.dataset.toast)});
+
+  /* copy buttons */
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;
+    var txt=b.dataset.copy;try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(x){}
+    var old=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=old},1400)});
+
+  /* tabs */
+  $$('[data-tabs]').forEach(function(tabs){
+    var group=tabs.dataset.tabs;var scope=tabs.closest('.card');
+    tabs.addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(!b)return;
+      $$('button',tabs).forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+      $$('[data-pane]',scope).forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.tab})});
+  });
+
+  /* forms that move through the flow */
+  $$('form[data-go]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+    var t=f.dataset.go;var suffix='';
+    if(t==='plan'||t==='consent'){suffix=ctx?'?ctx='+ctx+(t==='consent'?'':''):''}
+    location.hash='#/'+t+suffix});});
+  var next=$('[data-next="afterplan"]');
+  if(next)next.addEventListener('click',function(){location.hash=ctx?'#/consent?ctx='+ctx+'&from=signup':'#/setup'});
+
+  /* forgot password */
+  $('#forgot-form').addEventListener('submit',function(e){e.preventDefault();$('#forgot-done').hidden=false});
+
+  /* toggle */
+  $$('.tog').forEach(function(t){t.addEventListener('click',function(){t.setAttribute('aria-checked',t.getAttribute('aria-checked')==='true'?'false':'true')})});
+
+  /* revoke */
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-revoke]');if(!b)return;
+    var row=b.closest('tr');row.parentNode.removeChild(row);toast(b.dataset.revoke+' access revoked.')});
+
+  /* coverage check */
+  $('#cov-form').addEventListener('submit',function(e){e.preventDefault();var q=$('#cov-q').value.trim();var o=$('#cov-out');o.hidden=false;
+    o.innerHTML='<span class="st ok">Fully indexed</span> &nbsp;'+q.replace(/[<>&]/g,'')+' &middot; filings, calls and decks processed. Last updated Nov 28.'});
+
+  /* invite */
+  $('#invite-form').addEventListener('submit',function(e){e.preventDefault();
+    var em=$('#inv-e').value.replace(/[<>&]/g,''),role=$('#inv-r').value;var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+em+'</td><td>'+role+'</td><td><span class="st idle">Invited</span></td><td class="muted">&mdash;</td><td class="r"><button class="btn sm" type="button" data-toast="Invite resent to '+em+'.">Resend invite</button></td>';
+    $('#mem-tbl tbody').appendChild(tr);$('#inv-e').value='';toast('Invite sent to '+em+'.')});
+
+  /* scroll helper */
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(b){var t=document.getElementById(b.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth'})}});
+
+  /* dialog */
+  var dlg=$('#key-dlg');
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-open="key-dlg"]')){$('#kd-1').hidden=false;$('#kd-2').hidden=true;$('#kd-n').value='';dlg.hidden=false;$('#kd-n').focus()}
+    if(e.target.closest('[data-close]')||e.target===dlg){dlg.hidden=true}});
+  $('#kd-make').addEventListener('click',function(){$('#kd-1').hidden=true;$('#kd-2').hidden=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){dlg.hidden=true;$('#sw-menu').hidden=true;$('#sw-btn').setAttribute('aria-expanded','false')}});
+
+  /* chart (made-up sample data) */
+  var reasoning=[34,52,28,60,48,22,10,50,64,56,70,62,26,12],data=[14,18,14,18,18,10,6,14,18,22,18,20,8,6];
+  var max=Math.max.apply(null,reasoning.map(function(v,i){return v+data[i]}));
+  var ch=$('#chart');
+  reasoning.forEach(function(v,i){var c=document.createElement('div');c.className='col';c.title='Nov '+(17+i)+': '+(v*12)+'k reasoning tokens, '+(data[i]*14)+' data requests';
+    c.innerHTML='<i class="dt" style="height:'+(data[i]/max*100)+'%"></i><i class="rs" style="height:'+(v/max*100)+'%"></i>';ch.appendChild(c)});
+
+  /* screen switcher */
+  var swb=$('#sw-btn'),swm=$('#sw-menu');
+  swb.addEventListener('click',function(e){e.stopPropagation();swm.hidden=!swm.hidden;swb.setAttribute('aria-expanded',String(!swm.hidden))});
+  document.addEventListener('click',function(e){if(!e.target.closest('#sw')){swm.hidden=true;swb.setAttribute('aria-expanded','false')}});
+  swm.addEventListener('click',function(e){if(e.target.closest('a')){swm.hidden=true;swb.setAttribute('aria-expanded','false')}});
+
+  render();
+})();
+</script>
+</body>
+</html>
