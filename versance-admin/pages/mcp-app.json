@@ -1,0 +1,59 @@
+{
+  "order": 40,
+  "name": "MCP app mockups (homepage, connect flow, console)",
+  "slug": "mcp-app",
+  "file": "mcp-app/index.html",
+  "description": "Mockups of the Versance MCP app: the logged-out homepage, the connect flow from an assistant (sign in, create account, plan, consent) and the signed-in console (setup, connections, usage, team, billing). One self-contained file with a hash router.",
+  "parts": [
+    [
+      "Typography",
+      "/admin/system/typography/"
+    ],
+    [
+      "Colour",
+      "/admin/system/colour/"
+    ],
+    [
+      "Buttons",
+      "/admin/system/components/#buttons"
+    ],
+    [
+      "Pills and tabs",
+      "/admin/system/components/#pills"
+    ],
+    [
+      "Toggle and send",
+      "/admin/system/components/#toggle"
+    ],
+    [
+      "Fields",
+      "/admin/system/components/#fields"
+    ],
+    [
+      "Pane, tile and card",
+      "/admin/system/components/#surfaces"
+    ],
+    [
+      "Web app sidebar",
+      "/admin/system/components/#app-nav"
+    ]
+  ],
+  "notes": [
+    "Screens are routes inside the one file: #/ (homepage), #/signin, #/signup, #/plan, #/consent, #/approved, #/forgot, #/setup, #/connections, #/usage, #/team, #/billing",
+    "The connect-flow screens take ?ctx=claude (the request comes from an assistant) and consent takes &from=signup (shows the three-step progress)",
+    "Light theme only: the token set defines no dark theme for this kind of page",
+    "The homepage title is 44px, outside the token type scale (largest size 28px); it needs a display size in the tokens before it can pass tools/audit.py",
+    "Made-up data only; prices, allowances and seat limits are [placeholders]"
+  ],
+  "group": "mcp",
+  "spec": [
+    {
+      "label": "About this page",
+      "bullets": [
+        "Built from the Versance tokens, inlined unchanged from design-tokens/tokens.css into the one file so it works when opened from disk",
+        "Uses the Versance lock-up logo (38px high); the console uses the web app's white 230px sidebar with the #C7E2F0 active pill",
+        "Primary actions are indigo (--color-primary); green is used only for status (connected, paid, in your plan)"
+      ]
+    }
+  ]
+}

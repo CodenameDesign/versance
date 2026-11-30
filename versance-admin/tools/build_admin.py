@@ -53,6 +53,7 @@ PAGES = []
 
 # ---- web app and reference pages
 GROUPS["web"] = dict(title="Web App", sub="versance.html (Talk to Edgar) and its copy in edgar/", open=False)
+GROUPS["mcp"] = dict(title="Versance MCP app", sub="Mockups for the MCP app: homepage, connect flow and console (mcp-app/)", open=False)
 GROUPS["medicus"] = dict(title="Medicus", sub="Design example: the saved Medicus Pharma home page", open=False)
 GROUPS["ext"] = dict(title="Browser Extension v1 – v13", sub="v1 is the baseline (part of the token set); v2 to v13 are design examples", open=False)
 PAGES_DIR = ROOT / "pages"
