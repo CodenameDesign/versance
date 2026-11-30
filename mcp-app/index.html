@@ -219,6 +219,17 @@ select.field:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 .banner span{font-size:13px;line-height:var(--line-height-nav)}
 .banner a{margin-left:auto;color:var(--color-success-text);font-weight:var(--font-weight-semibold);white-space:nowrap}
 
+.linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--color-primary);text-decoration:underline;text-decoration-color:var(--color-link-underline);text-underline-offset:2px;cursor:pointer;text-align:left}
+.linkbtn:hover{text-decoration-color:var(--color-primary)}
+.note.try{position:relative;padding:var(--space-5) var(--space-6)}
+.note.try h3{padding-right:var(--space-8)}
+.note.try .x{position:absolute;top:var(--space-3);right:var(--space-3);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:var(--radius-round);background:transparent;color:var(--color-primary);cursor:pointer}
+.note.try .x:hover{background:var(--color-primary-tint-15)}
+.note.try .x .ico{width:16px;height:16px}
+.qlist{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);margin-top:var(--space-3)}
+.qrow{max-width:100%;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);background:var(--color-surface);font-size:13px;line-height:var(--line-height-nav)}
+.side .cov{display:none;margin-top:var(--space-5)}
+body[data-page=connections] .side .cov{display:block}
 .tbl{width:100%;border-collapse:collapse}
 .tbl th{text-align:left;font-size:var(--font-size-thead);line-height:var(--line-height-thead);font-weight:var(--font-weight-thead);text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);padding:var(--space-2);border-bottom:1px solid var(--color-border);white-space:nowrap}
 .tbl td{padding:var(--space-3) var(--space-2);border-bottom:1px solid var(--color-surface-alt);font-size:var(--font-size-table);line-height:var(--line-height-table);vertical-align:middle}
@@ -337,18 +348,20 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 .hero .pwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:var(--space-8);align-items:center;padding-top:72px;padding-bottom:72px}
 .hero h1{margin:var(--space-4) 0 var(--space-4);font-size:44px;line-height:50px;font-weight:var(--font-weight-title);letter-spacing:-.5px;max-width:20ch;text-wrap:balance}
 .hero .lede{max-width:52ch;font-size:var(--font-size-lg);line-height:var(--line-height-lg);color:var(--color-text-muted)}
-.hero .cta{display:flex;gap:var(--space-3);margin:var(--space-6) 0 var(--space-4)}
+.hero .cta{display:flex;gap:var(--space-3);margin:calc(var(--space-8) * 1.5) 0}
 .hero .cta .btn{padding:var(--space-3) var(--space-5)}
-.hero .works{font-size:13px;color:var(--color-text-muted)}
+.hero .works{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-5);font-size:13px;line-height:var(--line-height-nav);color:var(--color-text-muted)}
+.hero .works .wk{display:inline-flex;align-items:center;gap:6px;color:var(--color-text);font-weight:var(--font-weight-semibold)}
+.hero .works .ico{width:18px;height:18px}
 .panel{box-shadow:var(--shadow)}
 .panel .tabs{margin-bottom:var(--space-5)}
 .panes{display:grid}
 .panes>[data-pane]{grid-area:1/1}
 .panel .panes>[data-pane][hidden]{display:block!important;visibility:hidden}
-.sect{padding-top:56px;padding-bottom:56px}
+.sect{padding-top:80px;padding-bottom:80px}
 .sect h2{font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title);margin-bottom:var(--space-6)}
 .sect h2+.muted{margin:calc(var(--space-4) * -1) 0 var(--space-6)}
-.stats{padding-top:56px;padding-bottom:56px}
+.stats{padding-top:80px;padding-bottom:80px}
 .stats h2{font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title);margin-bottom:var(--space-3)}
 .stats .lede{max-width:70ch;margin-bottom:var(--space-6);font-size:var(--font-size-lg);line-height:var(--line-height-lg);color:var(--color-text-muted)}
 .stats .hint{margin-top:var(--space-5)}
@@ -358,10 +371,12 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 .feat .ico{width:22px;height:22px;color:var(--color-primary);margin-bottom:var(--space-3)}
 .feat p,.how p{color:var(--color-text-muted)}
 .how .card h3{margin-top:var(--space-4)}
+.pwrap.how{max-width:1408px}
+.steps3{gap:var(--space-5)}
+.steps3 .vis{padding:var(--space-5)}
 .step{display:flex;flex-direction:column}
+.step-h .num-c{width:44px;height:44px;background:var(--color-primary);color:var(--color-surface);font-size:var(--font-size-lg);line-height:var(--line-height-lg)}
 .step-h{display:flex;align-items:center;margin-bottom:var(--space-4)}
-.step-h::after{content:"";flex:1;height:2px;margin-left:var(--space-3);border-radius:var(--radius-pill);background:var(--color-border)}
-.steps3>.step:last-child .step-h::after{display:none}
 .vis{display:flex;flex-direction:column;gap:var(--space-3);min-height:208px;padding:var(--space-4);border-radius:var(--radius-panel);background:var(--color-surface-alt)}
 .vis-l{font-size:var(--font-size-thead);line-height:var(--line-height-thead);font-weight:var(--font-weight-thead);text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted)}
 .vis-f{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-top:auto}
@@ -374,6 +389,20 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 .chat .q{align-self:flex-end;max-width:88%;padding:var(--space-2) var(--space-3);border-radius:var(--radius-panel) var(--radius-panel) var(--radius-cite) var(--radius-panel);background:var(--color-primary);color:var(--color-surface);font-size:13px;line-height:var(--line-height-nav)}
 .chat .a{padding:var(--space-2) var(--space-3);border-radius:var(--radius-panel) var(--radius-panel) var(--radius-panel) var(--radius-cite);background:var(--color-surface);border:1px solid var(--color-border);font-size:13px;line-height:var(--line-height-nav)}
 .cite{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-cite);background:var(--color-primary-tint-15);color:var(--color-primary);font:var(--font-weight-bold) 10px var(--font-family);vertical-align:1px}
+.vis{position:relative;overflow:hidden}
+.vis .cur{position:absolute;left:0;top:0;z-index:2;width:20px;height:20px;fill:var(--color-text);stroke:var(--color-surface);stroke-width:1.5;opacity:0;pointer-events:none;transition:transform .55s var(--ease-standard),opacity var(--duration-hover) var(--ease-standard)}
+.vis .cur.on{opacity:1}
+.vis .cur.tap{animation:cur-tap .24s var(--ease-standard)}
+@keyframes cur-tap{50%{scale:.82}}
+.vis .pressed{animation:vis-press .24s var(--ease-standard)}
+@keyframes vis-press{50%{transform:scale(.93)}}
+.chat .a,.chat .src{transition:opacity .3s var(--ease-standard),transform .3s var(--ease-standard)}
+.chat .a.off,.chat .src.off{opacity:0;transform:translateY(6px)}
+.typing{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:var(--space-3);border-radius:var(--radius-panel) var(--radius-panel) var(--radius-panel) var(--radius-cite);background:var(--color-surface);border:1px solid var(--color-border)}
+.typing i{width:6px;height:6px;border-radius:var(--radius-round);background:var(--color-text-faint);animation:typing-dot 1s infinite var(--ease-standard)}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing-dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-3px);opacity:1}}
 .src{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-top:auto}
 .cmp{border-collapse:separate;border-spacing:0;width:100%}
 .cmp th,.cmp td{padding:var(--space-3) var(--space-5);text-align:left;border-bottom:1px solid var(--color-surface-alt);font-size:var(--font-size-table);line-height:var(--line-height-table);vertical-align:middle}
@@ -384,7 +413,7 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
 .cmp .hl{background:var(--color-primary-tint-8);border-left:2px solid var(--color-primary);border-right:2px solid var(--color-primary)}
 .cmp thead .hl{border-top:2px solid var(--color-primary);border-top-left-radius:var(--radius-sm);border-top-right-radius:var(--radius-sm)}
-.cmp tr:last-child .hl{border-bottom:2px solid var(--color-primary);border-bottom-left-radius:var(--radius-sm);border-bottom-right-radius:var(--radius-sm)}
+.cmp tbody tr:last-child .hl{border-bottom:2px solid var(--color-primary);border-bottom-left-radius:var(--radius-sm);border-bottom-right-radius:var(--radius-sm)}
 .cmp .yes{display:inline-flex;align-items:center;gap:6px;color:var(--color-success-text);font-weight:var(--font-weight-semibold)}
 .cmp .yes .ico{width:16px;height:16px}
 .cmpw{overflow-x:auto;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel)}
@@ -455,7 +484,7 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
   .g3{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
-  .step-h::after{display:none}
+  .sect,.stats{padding-top:56px;padding-bottom:56px}
   .auth-card.flow{min-height:0}
   .app{display:block}
   .side{position:static;height:auto;flex-direction:row;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4);overflow-x:auto;border-right:0;border-bottom:1px solid var(--color-border)}
@@ -481,6 +510,53 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
   .stats .g3{gap:var(--space-5)}
   .btns{flex-direction:column-reverse}
 }
+/* reversed homepage: white on black, built from the same tokens (web-app dark values) */
+body[data-theme=dark]{background:var(--color-text)}
+body[data-theme=dark] #shell-public{
+  --color-text:#ffffff;--color-surface:#000000;--color-page-bg:#000000;
+  --color-surface-alt:var(--color-ink);--color-border:var(--app-dark-line);
+  --color-text-muted:var(--color-text-faint);--color-text-faint:#65728e;
+  --color-primary-tint-8:var(--color-ink-soft);--color-primary-tint-15:var(--color-primary-dark);--color-primary-tint-25:var(--app-dark-line);
+  --color-success-bg:var(--app-dark-accent-bg);--color-success-text:var(--app-dark-accent-text);
+  --color-link-underline:var(--app-dark-line);
+  background:var(--color-surface);color:var(--color-text);color-scheme:dark}
+body[data-theme=dark] #shell-public .card,body[data-theme=dark] #shell-public .cmpw{background:var(--app-dark-hover);border-color:var(--app-dark-line)}
+body[data-theme=dark] #shell-public .cmp th,body[data-theme=dark] #shell-public .cmp td{border-bottom-color:var(--app-dark-line)}
+body[data-theme=dark] #shell-public .cmp .hl{background:var(--app-dark-line)}
+body[data-theme=dark] #shell-public .cmp tbody tr:last-child .hl{border-bottom-color:var(--color-primary)}
+/* the step samples stay white: the light tokens are restored inside them */
+body[data-theme=dark] #shell-public .vis{
+  --color-text:#000000;--color-surface:#ffffff;--color-surface-alt:#f3f5f9;--color-border:#d9dde5;
+  --color-text-muted:#65728e;--color-text-faint:#8d96aa;
+  --color-primary-tint-8:#eff1ff;--color-primary-tint-15:#e0e4ff;--color-primary-tint-25:#ccd3ff;
+  --color-success-bg:#def3e5;--color-success-text:#1c6b38;
+  background:var(--color-surface);color:var(--color-text);color-scheme:light}
+body[data-theme=dark] #shell-public .vis .btn.p,body[data-theme=dark] #shell-public .vis .tg,body[data-theme=dark] #shell-public .vis .chat .q,
+body[data-theme=dark] #shell-public .vis.chat .q{color:var(--color-surface)}
+body[data-theme=dark] #shell-public .vis .pill.sel,body[data-theme=dark] #shell-public .vis .cite{color:var(--color-primary)}
+body[data-theme=dark] #shell-public .vis .tabs[role=tablist]{background:var(--color-border)}
+body[data-theme=dark] #shell-public .vis .tabs button[aria-selected=true]{background:var(--color-surface);color:var(--color-text)}
+body[data-theme=dark] #shell-public .vis .btn:not(.p):hover{background:var(--color-surface)}
+body[data-theme=dark] #shell-public .vis .picks .pill:hover{background:var(--color-surface);color:var(--color-primary)}
+body[data-theme=dark] #shell-public .vis .code,body[data-theme=dark] #shell-public .vis .chat .a,body[data-theme=dark] #shell-public .vis.chat .a{background:var(--color-surface-alt)}
+body[data-theme=dark] #shell-public .vis .picks .pill:not(.sel){background:var(--color-surface)}
+body[data-theme=dark] #shell-public .logo{fill:var(--color-text)}
+body[data-theme=dark] #shell-public a:not(.btn){color:var(--color-text)}
+body[data-theme=dark] #shell-public .pnav nav a{color:var(--color-text-muted)}
+body[data-theme=dark] #shell-public .pnav nav a:hover{color:var(--color-text)}
+body[data-theme=dark] #shell-public .btn.p,body[data-theme=dark] #shell-public .btn.p:hover,
+body[data-theme=dark] #shell-public .tg,body[data-theme=dark] #shell-public .chat .q{color:var(--color-text)}
+body[data-theme=dark] #shell-public .btn:not(.p):hover{background:var(--color-ink-soft)}
+body[data-theme=dark] #shell-public .pill.sel,body[data-theme=dark] #shell-public .st.sel,
+body[data-theme=dark] #shell-public .num-c,body[data-theme=dark] #shell-public .cite,
+body[data-theme=dark] #shell-public .picks .pill.sel{color:var(--color-text)}
+body[data-theme=dark] #shell-public .picks .pill:hover{background:var(--color-ink-soft);color:var(--color-text)}
+body[data-theme=dark] #shell-public .tabs{background:var(--app-dark-line)}
+body[data-theme=dark] #shell-public .tabs button[aria-selected=true]{background:var(--color-ink);color:var(--color-text)}
+body[data-theme=dark] #shell-public .vis .tabs{background:var(--app-dark-line)}
+body[data-theme=dark] #shell-public .feat .ico{color:var(--color-text)}
+body[data-theme=dark] #shell-public .hero .pill.sel{background:var(--color-primary-dark)}
+body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-faint)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -496,6 +572,7 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 <symbol id="b-claude" viewBox="0 0 640 640"><path d="M164.4 404.5L265.1 348L266.8 343.1L265.1 340.4L260.2 340.4L243.4 339.4L185.9 337.8L136 335.7L87.7 333.1L75.5 330.5L64.1 315.5L65.3 308L75.5 301.1L90.2 302.4C109.1 303.7 136.1 305.5 171.2 308L206.4 310.1L258.6 315.5L266.9 315.5L268.1 312.1L265.3 310L263.1 307.9L212.8 273.8L158.4 237.8L129.9 217.1L114.5 206.6L106.7 196.8L103.3 175.3L117.3 159.9L136.1 161.2L140.9 162.5L159.9 177.2L200.6 208.7L253.7 247.8L261.5 254.3L264.6 252.1L265 250.5L261.5 244.7L232.6 192.5L201.8 139.4L188.1 117.4L184.5 104.2C183.2 98.8 182.3 94.2 182.3 88.7L198.2 67.1L207 64.3L228.2 67.1L237.1 74.9L250.3 105.1L271.7 152.6L304.9 217.2L314.6 236.4L319.8 254.2L321.7 259.6L325.1 259.6L325.1 256.5L327.8 220.1L332.8 175.4L337.7 117.9L339.4 101.7L347.4 82.3L363.3 71.8L375.7 77.7L385.9 92.4L384.5 101.9L378.4 141.4L366.5 203.3L358.7 244.8L363.2 244.8L368.4 239.6L389.4 211.8L424.6 167.7L440.1 150.2L458.2 130.9L469.8 121.7L491.8 121.7L508 145.8L500.7 170.7L478 199.4L459.2 223.8L432.2 260.1L415.4 289.1L417 291.4L421 291L481.9 278L514.8 272.1L554.1 265.4L571.9 273.7L573.8 282.1L566.8 299.3L524.8 309.7L475.6 319.5L402.3 336.8L401.4 337.5L402.4 338.8L435.4 341.9L449.5 342.7L484.1 342.7L548.5 347.5L565.3 358.6L575.4 372.2L573.7 382.6L547.8 395.8C532.3 392.1 493.4 382.9 431.2 368.1L403.2 361.1L399.3 361.1L399.3 363.4L422.6 386.2L465.3 424.8L518.8 474.6L521.5 486.9L514.6 496.6L507.3 495.6L460.3 460.2L442.2 444.3L401.1 409.7L398.4 409.7L398.4 413.3L407.9 427.2L457.9 502.4L460.5 525.4L456.9 532.9L443.9 537.4L429.7 534.8L400.4 493.7L370.2 447.4L345.8 405.9L342.8 407.6L328.4 562.4L321.7 570.3L306.2 576.2L293.2 566.4L286.3 550.5L293.2 519L301.5 477.9L308.2 445.2L314.3 404.6L317.9 391.1L317.7 390.2L314.7 390.6L284.1 432.6L237.6 495.5L200.8 534.9L192 538.4L176.7 530.5L178.1 516.4L186.6 503.8L237.5 439L268.2 398.8L288 375.6L287.9 372.2L286.7 372.2L151.4 460L127.3 463.1L116.9 453.4L118.2 437.5L123.1 432.3L163.8 404.3L163.7 404.4L163.7 404.5z"/></symbol>
 <symbol id="b-openai" viewBox="0 0 640 640"><path d="M260.4 249.8L260.4 201.2C260.4 197.1 261.9 194 265.5 192L363.3 135.7C376.6 128 392.5 124.4 408.9 124.4C470.3 124.4 509.3 172 509.3 222.7C509.3 226.3 509.3 230.4 508.8 234.5L407.3 175.1C401.2 171.5 395 171.5 388.9 175.1L260.4 249.8zM488.7 439.2L488.7 323C488.7 315.8 485.6 310.7 479.5 307.1L351 232.4L393 208.3C396.6 206.3 399.7 206.3 403.2 208.3L501 264.7C529.2 281.1 548.1 315.9 548.1 349.7C548.1 388.6 525.1 424.5 488.7 439.3L488.7 439.3zM230.2 336.8L188.2 312.2C184.6 310.2 183.1 307.1 183.1 303L183.1 190.4C183.1 135.6 225.1 94.1 281.9 94.1C303.4 94.1 323.4 101.3 340.3 114.1L239.4 172.5C233.3 176.1 230.2 181.2 230.2 188.4L230.2 336.9L230.2 336.9zM320.6 389L260.4 355.2L260.4 283.5L320.6 249.7L380.8 283.5L380.8 355.2L320.6 389zM359.3 544.7C337.8 544.7 317.8 537.5 300.9 524.7L401.8 466.3C407.9 462.7 411 457.6 411 450.4L411 301.9L453.5 326.5C457.1 328.5 458.6 331.6 458.6 335.7L458.6 448.3C458.6 503.1 416.1 544.6 359.3 544.6L359.3 544.6zM237.8 430.5L140.1 374.2C111.9 357.8 93 323 93 289.2C93 249.8 116.6 214.4 152.9 199.6L152.9 316.3C152.9 323.5 156 328.6 162.1 332.2L290.1 406.4L248.1 430.5C244.5 432.5 241.4 432.5 237.9 430.5zM232.2 514.5C174.3 514.5 131.8 471 131.8 417.2C131.8 413.1 132.3 409 132.8 404.9L233.7 463.3C239.8 466.9 246 466.9 252.1 463.3L380.6 389.1L380.6 437.7C380.6 441.8 379.1 444.9 375.5 446.9L277.7 503.2C264.4 510.9 248.5 514.5 232.1 514.5L232.1 514.5zM359.2 575.4C421.2 575.4 472.9 531.4 484.6 473C541.9 458.1 578.8 404.4 578.8 349.6C578.8 313.8 563.4 278.9 535.8 253.9C538.4 243.1 539.9 232.4 539.9 221.6C539.9 148.4 480.5 93.6 411.9 93.6C398.1 93.6 384.8 95.6 371.5 100.3C348.5 77.8 316.7 63.4 281.9 63.4C219.9 63.4 168.2 107.4 156.5 165.8C99.2 180.6 62.3 234.4 62.3 289.2C62.3 325 77.7 359.9 105.3 384.9C102.7 395.7 101.2 406.4 101.2 417.2C101.2 490.4 160.6 545.2 229.2 545.2C243 545.2 256.3 543.2 269.6 538.5C292.6 561 324.4 575.4 359.2 575.4z"/></symbol>
 <symbol id="b-copilot" viewBox="0 0 1322.9 1147.5"><path d="m711.19 265.2c-27.333 0-46.933 3.07-58.8 9.33 27.067-80.267 47.6-210.13 168-210.13 114.93 0 108.4 138.27 157.87 200.8zm107.33 112.93c-35.467 125.2-70 251.2-110.13 375.33-12.133 36.4-45.733 61.6-84 61.6h-136.27c9.3333-14 16.8-28.933 21.467-45.733 35.467-125.07 70-251.07 110.13-375.33 12.133-36.4 45.733-61.6 84-61.6h136.27c-9.3333 14-16.8 28.934-21.467 45.734m-316.13 704.8c-114.93 0-108.4-138.13-157.87-200.67h267.07c27.467 0 47.067-3.07 58.8-9.33-27.067 80.266-47.6 210-168 210m777.47-758.93h0.93c-32.667-38.266-82.267-57.866-146.67-57.866h-36.4c-34.533-2.8-65.333-26.134-76.533-58.8l-36.4-103.6c-21.463-61.737-80.263-103.74-145.73-103.74h-475.07c-175.6 0-251.2 225.07-292.27 361.33-38.267 127.07-126 341.73-24.267 462.13 46.667 55.067 116.67 57.867 183.07 57.867 34.533 2.8 65.333 26.133 76.533 58.8l36.4 103.6c21.467 61.733 80.267 103.73 145.6 103.73h475.2c175.47 0 251.07-225.07 292.27-361.33 30.8-100.8 68.133-224.93 66.267-324.8 0-50.534-11.2-100-42.933-137.33"/></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -530,9 +607,9 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
     <div>
      <span class="pill sel">For public companies, advisers and investors</span>
      <h1>The corporate source of truth, inside your AI assistant</h1>
-     <p class="lede">Versance gives Claude, ChatGPT and Copilot the complete disclosure corpus of public companies, processed for accurate retrieval.</p>
+     <p class="lede">Versance gives Claude, ChatGPT and Copilot the complete disclosure corpus of public companies, processed for accurate retrieval. Ask about any covered company and get answers grounded in its own disclosures.</p>
      <div class="cta"><a class="btn p" href="#/signup">Create account</a><a class="btn" href="#how">See how it works</a></div>
-     <p class="works">Works with Claude · ChatGPT · Microsoft Copilot</p>
+     <p class="works"><span>Works with</span><span class="wk"><svg class="ico brand" aria-hidden="true"><use href="#b-claude"/></svg>Claude</span><span class="wk"><svg class="ico brand" aria-hidden="true"><use href="#b-openai"/></svg>ChatGPT</span><span class="wk"><svg class="ico brand" aria-hidden="true"><use href="#b-copilot"/></svg>Microsoft Copilot</span></p>
     </div>
     <div class="card panel">
      <div class="tabs full" role="tablist" data-tabs="hero">
@@ -766,6 +843,13 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
    <a class="nb" href="#/team" data-nav="team"><svg class="ico"><use href="#i-users"/></svg>Team</a>
    <a class="nb" href="#/billing" data-nav="billing"><svg class="ico"><use href="#i-card"/></svg>Billing</a>
   </nav>
+  <div class="note cov">
+   <p>Full-corpus processing is still rolling out. <button class="linkbtn" type="button" data-toggle="cov-box" aria-expanded="false" aria-controls="cov-box">Check whether your company is fully indexed.</button></p>
+   <div id="cov-box" hidden>
+    <form id="cov-form" style="display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-3)"><input class="field" id="cov-q" placeholder="Company name or ticker" aria-label="Company name or ticker" required><button class="btn p block" type="submit">Check</button></form>
+    <p class="hint" id="cov-out" hidden></p>
+   </div>
+  </div>
   <div class="side-sp"></div>
   <button class="org" type="button" data-toast="Account switcher: Halden Capital is your only organization."><svg class="ico"><use href="#i-bld"/></svg><b>Halden Capital</b><svg class="ico"><use href="#i-updown"/></svg></button>
   <p class="me">Maya Ortiz · Owner</p>
@@ -828,35 +912,32 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 
   <!-- Connections -->
   <section data-route="connections" data-title="Connections">
-   <div class="page-head"><div><h1 class="title">Connections</h1><p>See which assistants are connected to Versance and who connected them. Revoke access at any time.</p></div></div>
-   <div class="banner" style="margin-bottom:var(--space-4)"><svg class="ico"><use href="#i-ok"/></svg><div><b>Claude is connected to Versance Data</b><span>Connected just now. Try one of the prompts below.</span></div><a href="#/setup">Set up the Reasoning MCP</a></div>
-   <div class="g2">
-    <div class="card"><h2 class="ct" style="margin-bottom:var(--space-4)">Try it</h2>
-     <div class="prompt"><span>Summarize the risks Meridian Biologics disclosed in its latest annual filing.</span><button class="btn sm" type="button" data-copy="Summarize the risks Meridian Biologics disclosed in its latest annual filing.">Copy</button></div>
-     <div class="prompt"><span>What did Meridian Biologics say about margins on its most recent earnings call?</span><button class="btn sm" type="button" data-copy="What did Meridian Biologics say about margins on its most recent earnings call?">Copy</button></div>
-     <div class="prompt"><span>Compare how Meridian Biologics and Northfield Devices describe supply chain risk on their websites.</span><button class="btn sm" type="button" data-copy="Compare how Meridian Biologics and Northfield Devices describe supply chain risk on their websites.">Copy</button></div>
-    </div>
-    <div class="stack">
-     <div class="card"><h2 class="ct" style="margin-bottom:var(--space-4)">Reasoning MCP usage</h2>
-      <div class="bar" role="progressbar" aria-valuenow="36" aria-valuemin="0" aria-valuemax="100" aria-label="Reasoning token use"><i style="width:36%"></i></div>
-      <p class="muted" style="margin:var(--space-3) 0 var(--space-2)">1.8M of [allowance] tokens this period. Resets Dec 17.</p>
-      <a href="#/billing">Top up or change plan</a></div>
-     <div class="card"><h2 class="ct" style="margin-bottom:var(--space-2)">Coverage</h2>
-      <p class="muted" style="margin-bottom:var(--space-3)">Full-corpus processing is still rolling out. Check whether a company is fully indexed.</p>
-      <form class="row" id="cov-form"><input class="field" id="cov-q" placeholder="Company name or ticker" aria-label="Company name or ticker" required><button class="btn p" type="submit">Check</button></form>
-      <p class="hint" id="cov-out" hidden></p></div>
+   <div class="page-head"><div><h1 class="title">Connections</h1></div></div>
+   <div class="banner" style="margin-bottom:var(--space-4)"><svg class="ico"><use href="#i-ok"/></svg><b>Claude is now connected to Versance Data</b><a href="#/setup">Connect to Versance Reasoning</a></div>
+
+   <div class="note try" style="margin-bottom:var(--space-4)">
+    <button class="x" type="button" data-dismiss aria-label="Dismiss"><svg class="ico"><use href="#i-x"/></svg></button>
+    <h3>Your assistant has been successfully connected… try it now</h3>
+    <p>Copy any of the following into your AI assistant (or ask anything else) and see it in action.</p>
+    <div class="qlist">
+     <p class="qrow"><span>Summarize the risks [Company] disclosed in its latest annual filing.</span> <button class="linkbtn" type="button" data-copy="Summarize the risks [Company] disclosed in its latest annual filing.">copy query</button></p>
+     <p class="qrow"><span>What did [Company] say about [topic] on its most recent earnings call?</span> <button class="linkbtn" type="button" data-copy="What did [Company] say about [topic] on its most recent earnings call?">copy query</button></p>
+     <p class="qrow"><span>Compare how [Company A] and [Company B] describe [topic] on their websites.</span> <button class="linkbtn" type="button" data-copy="Compare how [Company A] and [Company B] describe [topic] on their websites.">copy query</button></p>
     </div>
    </div>
-   <div class="card" style="margin-top:var(--space-4)">
-    <h2 class="ct" style="margin-bottom:var(--space-4)">Active connections</h2>
+
+   <div class="card" style="margin-bottom:var(--space-8)"><h2 class="ct" style="margin-bottom:var(--space-4)">Reasoning MCP usage</h2>
+    <div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Reasoning token use"><i style="width:0"></i></div>
+    <p style="margin-top:var(--space-4)">Not connected yet. <a href="#/setup">Set up the reasoning MCP</a>.</p>
+   </div>
+
+   <h2 class="ct" style="margin-bottom:var(--space-4)">Active connections</h2>
+   <div class="card">
     <div class="tblw"><table class="tbl" id="conn-tbl"><thead><tr><th>Client</th><th>Person</th><th>Server</th><th>Last used</th><th></th></tr></thead><tbody>
-     <tr><td>Claude</td><td>maya.ortiz@haldencapital.example</td><td>Versance Data</td><td>Just now</td><td class="r"><button class="btn sm danger" type="button" data-revoke="Claude">Revoke</button></td></tr>
-     <tr><td>ChatGPT</td><td>jon.park@haldencapital.example</td><td>Versance Data</td><td>2 days ago</td><td class="r"><button class="btn sm danger" type="button" data-revoke="ChatGPT">Revoke</button></td></tr>
+     <tr><td><b>Claude</b></td><td>name@company.com</td><td>Versance Data</td><td>1 day ago</td><td class="r"><button class="btn sm" type="button" data-revoke="Claude">Revoke</button></td></tr>
+     <tr><td><b>Claude</b></td><td>name@company.com</td><td>Versance Data</td><td>2 days ago</td><td class="r"><button class="btn sm" type="button" data-revoke="Claude">Revoke</button></td></tr>
+     <tr><td><b>ChatGPT</b></td><td>name@company.com</td><td>Versance Data</td><td>2 days ago</td><td class="r"><button class="btn sm" type="button" data-revoke="ChatGPT">Revoke</button></td></tr>
     </tbody></table></div>
-    <div class="row sb" style="margin-top:var(--space-5);padding-top:var(--space-5);border-top:1px solid var(--color-surface-alt)">
-     <div><b>API keys</b><p class="small muted">For clients that can't use OAuth. Shown once, revocable, never put in a URL.</p></div>
-     <button class="btn" type="button" data-open="key-dlg"><svg class="ico"><use href="#i-key"/></svg>Create key</button>
-    </div>
    </div>
   </section>
 
@@ -957,7 +1038,7 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 <!-- Mockup screen switcher (prototype chrome, not part of the product) -->
 <div class="sw" id="sw">
  <div class="sw-menu" id="sw-menu" hidden>
-  <h4>Public</h4><a href="#/">Logged-out homepage</a>
+  <h4>Public</h4><a href="#/">Logged-out homepage</a><a href="#/dark">Homepage, reversed on black</a>
   <h4>Connect flow (from Claude)</h4>
   <a href="#/signin?ctx=claude">Sign in</a><a href="#/signup?ctx=claude">Create account</a><a href="#/plan?ctx=claude">Choose a plan</a><a href="#/consent?ctx=claude">Consent</a><a href="#/consent?ctx=claude&from=signup">Consent (new account)</a><a href="#/approved?ctx=claude">Approved</a><a href="#/forgot?ctx=claude">Forgot password</a>
   <h4>Console</h4>
@@ -968,7 +1049,7 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 
 <script>
 (function(){
-  var ROUTES={home:'public',signin:'auth',signup:'auth',plan:'auth',consent:'auth',approved:'auth',forgot:'auth',setup:'console',connections:'console',usage:'console',team:'console',billing:'console'};
+  var ROUTES={home:'public',dark:'public',signin:'auth',signup:'auth',plan:'auth',consent:'auth',approved:'auth',forgot:'auth',setup:'console',connections:'console',usage:'console',team:'console',billing:'console'};
   var ctx='',from='';
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
@@ -976,15 +1057,16 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
   function parse(){var h=location.hash.replace(/^#\/?/,'');var p=h.split('?');var r=p[0];var q=new URLSearchParams(p[1]||'');if(!ROUTES[r]){r='home'}return{route:r,q:q}}
   function render(){
     var s=parse();ctx=s.q.get('ctx')||'';from=s.q.get('from')||'';
-    document.body.dataset.shell=ROUTES[s.route];document.body.dataset.ctx=ctx;
-    $$('[data-route]').forEach(function(el){el.hidden=el.dataset.route!==s.route});
+    document.body.dataset.shell=ROUTES[s.route];document.body.dataset.ctx=ctx;document.body.dataset.page=s.route;document.body.dataset.theme=s.route==='dark'?'dark':'';
+    var shown=s.route==='dark'?'home':s.route;
+    $$('[data-route]').forEach(function(el){el.hidden=el.dataset.route!==shown});
     $$('[data-ctx-only]').forEach(function(el){el.hidden=!ctx});
     $$('[data-noctx-only]').forEach(function(el){el.hidden=!!ctx});
     $$('[data-from-only]').forEach(function(el){el.hidden=from!=='signup'});
     $$('[data-link]').forEach(function(a){var t=a.dataset.link;a.setAttribute('href','#/'+(t==='home'?'':t)+(ctx&&t!=='home'?'?ctx='+ctx:''))});
     $$('[data-nav]').forEach(function(a){var on=a.dataset.nav===s.route;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     $$('#sw-menu a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#/'))});
-    var sec=$('[data-route="'+s.route+'"]');var tl=sec&&sec.dataset.title;document.title=(tl&&tl!=='Versance MCP'?tl+' · ':'')+'Versance MCP';
+    var sec=$('[data-route="'+shown+'"]');var tl=sec&&sec.dataset.title;document.title=(tl&&tl!=='Versance MCP'?tl+' · ':'')+'Versance MCP';
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',render);
@@ -1002,7 +1084,7 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 
   /* copy buttons */
   document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;
-    var txt=b.dataset.copy;try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(x){}
+    var txt=b.dataset.copy;try{navigator.clipboard&&navigator.clipboard.writeText(txt).catch(function(){})}catch(x){}
     var old=b.innerHTML;b.textContent='Copied';setTimeout(function(){b.innerHTML=old},1400)});
 
   /* tabs */
@@ -1030,6 +1112,11 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
   /* revoke */
   document.addEventListener('click',function(e){var b=e.target.closest('[data-revoke]');if(!b)return;
     var row=b.closest('tr');row.parentNode.removeChild(row);toast(b.dataset.revoke+' access revoked.')});
+
+  /* dismiss + coverage toggle on Connections */
+  document.addEventListener('click',function(e){
+    var d=e.target.closest('[data-dismiss]');if(d){var n=d.closest('.note');if(n)n.hidden=true;return}
+    var t=e.target.closest('[data-toggle]');if(t){var box=document.getElementById(t.dataset.toggle);var open=box.hidden;box.hidden=!open;t.setAttribute('aria-expanded',String(open));if(open){var i=$('#cov-q');if(i)i.focus()}}});
 
   /* coverage check */
   $('#cov-form').addEventListener('submit',function(e){e.preventDefault();var q=$('#cov-q').value.trim();var o=$('#cov-out');o.hidden=false;
@@ -1064,6 +1151,58 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
   $$('.picks').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;
     $$('.pill',g).forEach(function(x){var on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-checked',String(on))});
     var n=g.parentNode.querySelector('[data-pick-note]');if(n)n.textContent=notes[b.textContent.trim()]||''})});
+
+  /* hover: the step samples play through a short interaction with a cursor */
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function wait(ms,tok,ref){return new Promise(function(res){setTimeout(function(){res(tok===ref.t)},ms)})}
+  $$('.steps3 .step').forEach(function(card,idx){
+    var vis=$('.vis',card);if(!vis||reduceMotion)return;
+    vis.insertAdjacentHTML('beforeend','<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cursor"/></svg>');
+    var cur=$('.cur',vis),ref={t:0},saved=null;
+    function at(el,fx,fy){var r=el.getBoundingClientRect(),v=vis.getBoundingClientRect();
+      cur.style.transform='translate('+Math.round(r.left-v.left+r.width*(fx==null?.5:fx))+'px,'+Math.round(r.top-v.top+r.height*(fy==null?.55:fy))+'px)'}
+    function tap(el){cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');
+      if(el){el.classList.remove('pressed');void el.offsetWidth;el.classList.add('pressed')}}
+    function start(){var vr=vis.getBoundingClientRect();cur.style.transition='none';cur.style.transform='translate('+Math.round(vr.width-48)+'px,'+Math.round(vr.height-30)+'px)';void cur.offsetWidth;cur.style.transition='';cur.classList.add('on')}
+    function end(){cur.classList.remove('on','tap');$$('.pressed',vis).forEach(function(e){e.classList.remove('pressed')})}
+
+    var plays={
+      0:function(t){return (async function(){
+        var pills=$$('.pill',vis);start();
+        if(!await wait(250,t,ref))return;
+        var order=[pills[0],pills[2],pills[1]];
+        for(var i=0;i<order.length;i++){at(order[i]);if(!await wait(600,t,ref))return;tap(order[i]);order[i].click();if(!await wait(700,t,ref))return}
+        end()})()},
+      1:function(t){return (async function(){
+        var tabs=$$('.tabs button',vis),copy=$('[data-copy]',vis),go=$('.btn.p',vis),f=$('.vis-f',vis);start();
+        saved={copy:copy.innerHTML,go:go.innerHTML};
+        function pick(b){tabs.forEach(function(x){x.setAttribute('aria-selected',String(x===b))})}
+        if(!await wait(250,t,ref))return;
+        var order=[tabs[1],tabs[2],tabs[0]];
+        for(var i=0;i<order.length;i++){at(order[i]);if(!await wait(580,t,ref))return;tap(order[i]);pick(order[i]);if(!await wait(520,t,ref))return}
+        at(copy);if(!await wait(560,t,ref))return;tap(copy);copy.textContent='Copied';if(!await wait(800,t,ref))return;copy.innerHTML=saved.copy;
+        at(go);if(!await wait(560,t,ref))return;tap(go);go.innerHTML='<svg class="ico sm"><use href="#i-check"/></svg>Connected';if(!await wait(1300,t,ref))return;
+        go.innerHTML=saved.go;end()})()},
+      2:function(t){return (async function(){
+        var a=$('.a',vis),src=$('.src',vis);
+        a.classList.add('off');src.classList.add('off');
+        if(!await wait(350,t,ref))return;
+        var dots=document.createElement('p');dots.className='typing';dots.innerHTML='<i></i><i></i><i></i>';a.parentNode.insertBefore(dots,a);
+        if(!await wait(1100,t,ref)){dots.remove();return}
+        dots.remove();a.classList.remove('off');
+        if(!await wait(500,t,ref))return;src.classList.remove('off')})()}
+    };
+    function reset(){
+      ref.t++;end();
+      if(idx===0){var def=$$('.pill',vis)[1];if(!def.classList.contains('sel'))def.click()}
+      if(idx===1){var tabs=$$('.tabs button',vis);tabs.forEach(function(x,i){x.setAttribute('aria-selected',String(i===0))});
+        if(saved){$('[data-copy]',vis).innerHTML=saved.copy;$('.btn.p',vis).innerHTML=saved.go}}
+      if(idx===2){$$('.typing',vis).forEach(function(d){d.remove()});$$('.off',vis).forEach(function(e){e.classList.remove('off')})}
+    }
+    var busy=false;
+    card.addEventListener('mouseenter',function(){if(busy)return;busy=true;reset();var t=++ref.t;plays[idx](t).then(function(){if(t===ref.t)busy=false})});
+    card.addEventListener('mouseleave',function(){reset();busy=false});
+  });
 
   /* screen switcher */
   var swb=$('#sw-btn'),swm=$('#sw-menu');
