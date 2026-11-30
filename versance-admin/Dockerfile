@@ -22,6 +22,7 @@ COPY versance-admin/system /usr/share/nginx/html/admin/system
 # the Versance pages, at their repo paths (the Public list serves them under /public/)
 COPY browser-extension /usr/share/nginx/html/browser-extension
 COPY edgar /usr/share/nginx/html/edgar
+COPY mcp-app /usr/share/nginx/html/mcp-app
 COPY versance.html medicus-01.html /usr/share/nginx/html/
 # page-capture: the captured pages
 COPY captures /usr/share/nginx/html/captures
