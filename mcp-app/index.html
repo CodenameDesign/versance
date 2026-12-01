@@ -338,11 +338,12 @@ body[data-shell=console] #shell-public,body[data-shell=console] #shell-auth{disp
 .big-check .ico{width:24px;height:24px}
 
 /* ---------- Public homepage ---------- */
-.pnav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--space-6);padding:var(--space-3) var(--space-8);background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+.pnav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6);padding:var(--space-3) var(--space-8);background:var(--color-surface);border-bottom:1px solid var(--color-border)}
 .pnav nav{display:flex;gap:var(--space-1)}
 .pnav nav a{padding:6px var(--space-3);border-radius:var(--radius-pill);color:var(--color-text-muted);font-size:var(--font-size-md);text-decoration:none;font-weight:var(--font-weight-semibold)}
 .pnav nav a:hover{background:var(--color-surface-alt);color:var(--color-text)}
-.pnav .sp{flex:1}
+.pnav>a:first-child{justify-self:start}
+.pnav .pr{display:flex;align-items:center;gap:var(--space-6);justify-self:end}
 .pnav .signin{white-space:nowrap;color:var(--color-text);font-weight:var(--font-weight-semibold);text-decoration:none;padding:6px var(--space-3)}
 .pwrap{max-width:1360px;margin:0 auto;padding-left:var(--space-8);padding-right:var(--space-8)}
 .hero{background:linear-gradient(to bottom,var(--color-surface),color-mix(in srgb,var(--color-text) 8%,var(--color-page-bg)));border-bottom:1px solid color-mix(in srgb,var(--color-text) 14%,transparent)}
@@ -381,7 +382,7 @@ body[data-theme=dark] #shell-public .hero{background:linear-gradient(to bottom,v
 #shell-public .hero .lede,#shell-public .sh>p,#shell-public .stats .lede{line-height:1.65}
 #shell-public .card>p,#shell-public .feat p,#shell-public .how p{line-height:1.7}
 .hint.dk{color:var(--color-text-faint)}
-.statrow .hint{margin-top:var(--space-2)}
+.stats .stat-foot{margin-top:var(--space-5)}
 .statrow{align-items:stretch;gap:0}
 .statrow>div{border-left:1px solid color-mix(in srgb,var(--color-text) 16%,transparent);padding-left:var(--space-5)}
 .cube{width:calc(100% + 40px);max-width:460px;margin:0 0 -28px -30px;--hairline-plate:var(--color-page-bg)}
@@ -552,7 +553,7 @@ body[data-theme=dark] #shell-public .steps3 .step:hover{border-color:var(--color
   .main{padding:var(--space-5) var(--space-4)}
   .g2,.g2.l{grid-template-columns:minmax(0,1fr)}
   .page-head{flex-direction:column;align-items:flex-start}
-  .pnav{padding:var(--space-3) var(--space-4)}
+  .pnav{display:flex;justify-content:space-between;padding:var(--space-3) var(--space-4)}
   .pnav nav{display:none}
   .pwrap{padding-left:var(--space-4);padding-right:var(--space-4)}
   .hero .pwrap{padding-top:var(--space-8);padding-bottom:var(--space-8)}
@@ -656,9 +657,8 @@ body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-fa
   <header class="pnav">
    <a href="#/" aria-label="Versance home"><svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg></a>
    <nav aria-label="Site"><a href="#why">Why Versance</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#/" data-soon>Docs</a></nav>
-   <span class="sp"></span>
-   <a class="signin" href="#/signin">Sign in</a>
-   <a class="btn p" href="#/signup">Create account</a>
+   <div class="pr"><a class="signin" href="#/signin">Sign in</a>
+   <a class="btn p" href="#/signup">Create account</a></div>
   </header>
 
   <div class="hero">
@@ -699,10 +699,11 @@ body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-fa
    <div class="sh"><h2>An answer that's almost right is still wrong.</h2>
    <p>On our 300-question test, an AI assistant on its own got XX% right. With Versance's data it got 94%. With reasoning, 99%. Every answer traces back to the public filing it came from, so you can check it in seconds.</p></div>
    <div class="g3 statrow">
-    <div><div class="cube" id="cube-stage"></div><b>95%</b><span>your assistant on its own</span><p class="hint dk">Based on an internal test of 300 disclosure questions.</p></div>
+    <div><div class="cube" id="cube-stage"></div><b>85%</b><span>your assistant on its own</span></div>
     <div><div class="cube" id="cyl-stage"></div><b>94%</b><span>with the Data MCP</span></div>
     <div><div class="cube" id="pyr-stage"></div><b>99%</b><span>with the Reasoning MCP</span></div>
    </div>
+   <p class="hint dk stat-foot">Based on an internal test of 300 disclosure questions.</p>
   </div>
   </div>
 
@@ -1725,13 +1726,13 @@ function hlAlign(stage, svg) {
   HL.inject(document);
   stage.setAttribute('data-hairline', 'cube-solo');
   stage.setAttribute('role', 'img');
-  stage.setAttribute('aria-label', 'Your assistant on its own: 95% of the cube is filled.');
+  stage.setAttribute('aria-label', 'Your assistant on its own: 85% of the cube is filled.');
   var svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
   var read = { textContent: '' };
   const {
     Cam, facing, fit, hull, open, prism, rings, ringAt, run, solid, put, proj, mk, place, tween, tset, tval, tdone, pointer, reflect, register, disposer, reducedMotion
   } = HL;
-  const PCT = 95, PB = 5, IN = 2.2, W = 56, HMAX = 66;
+  const PCT = 85, PB = 5, IN = 2.2, W = 56, HMAX = 66;
   // digits drawn as strokes, 1 wide and 2 tall, y down (the figure carries no text)
   const GLYPH = {
     0: [[[0, 0], [1, 0], [1, 2], [0, 2], [0, 0]]],
