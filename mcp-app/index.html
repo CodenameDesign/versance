@@ -398,6 +398,9 @@ body[data-theme=dark] #shell-public .hero{background:linear-gradient(to bottom,v
 .feat .g3>.card:nth-child(2) .ico{color:var(--color-success)}
 .feat .g3>.card:nth-child(3) .ico{color:var(--color-amber)}
 .feat p,.how p{color:var(--color-text-muted)}
+.feat .g3>.card{transition:transform .38s cubic-bezier(.34,1.56,.64,1),box-shadow .25s var(--ease-standard),border-color var(--duration-hover) var(--ease-standard)}
+.feat .g3>.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+body[data-theme=dark] #shell-public .feat .g3>.card:hover{box-shadow:var(--shadow-dark)}
 .how .card h3{margin-top:var(--space-4)}
 .steps3{gap:var(--space-5)}
 .steps3 .vis{padding:var(--space-5)}
