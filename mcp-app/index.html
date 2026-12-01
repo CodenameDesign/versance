@@ -655,7 +655,7 @@ body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-fa
  <section data-route="home" data-title="Versance MCP">
   <header class="pnav">
    <a href="#/" aria-label="Versance home"><svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg></a>
-   <nav aria-label="Site"><a href="#why">Why Versance</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#/" >Docs</a></nav>
+   <nav aria-label="Site"><a href="#why">Why Versance</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#/" data-soon>Docs</a></nav>
    <span class="sp"></span>
    <a class="signin" href="#/signin">Sign in</a>
    <a class="btn p" href="#/signup">Create account</a>
@@ -792,7 +792,7 @@ body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-fa
 
   <footer class="pfoot"><div class="pwrap">
    <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
-   <nav aria-label="Footer"><a href="#/">Docs</a><a href="#/">Setup guides</a><a href="#/">Privacy</a><a href="#/">Terms</a><a href="#/">Contact</a></nav>
+   <nav aria-label="Footer"><a href="#/" data-soon>Docs</a><a href="#/">Setup guides</a><a href="#/">Privacy</a><a href="#/">Terms</a><a href="#/">Contact</a></nav>
   </div></footer>
  </section>
 </div>
@@ -2185,6 +2185,9 @@ function hlAlign(stage, svg) {
     var em=$('#inv-e').value.replace(/[<>&]/g,''),role=$('#inv-r').value;var tr=document.createElement('tr');
     tr.innerHTML='<td>'+em+'</td><td>'+role+'</td><td><span class="st idle">Invited</span></td><td class="muted">&mdash;</td><td class="r"><button class="btn sm" type="button" data-toast="Invite resent to '+em+'.">Resend invite</button></td>';
     $('#mem-tbl tbody').appendChild(tr);$('#inv-e').value='';toast('Invite sent to '+em+'.')});
+
+  /* links that don't go anywhere yet: stay on the page */
+  document.addEventListener('click',function(e){if(e.target.closest('[data-soon]'))e.preventDefault()});
 
   /* scroll helper */
   document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(b){var t=document.getElementById(b.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth'})}});
