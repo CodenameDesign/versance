@@ -374,8 +374,8 @@ body[data-theme=dark] #shell-public .hero{background:linear-gradient(to bottom,v
 .stats{padding-top:136px;padding-bottom:128px}
 .stats h2{font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title);margin-bottom:var(--space-3)}
 .stats .lede{max-width:70ch;margin-bottom:var(--space-6);font-size:var(--font-size-lg);line-height:var(--line-height-lg);color:var(--color-text-muted)}
-.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4) 72px;align-items:start;margin-bottom:var(--space-8)}
-.sect .sh h2,.stats .sh h2{margin:0;max-width:18ch;text-wrap:balance;font-size:32px;line-height:1.25}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);align-items:start;margin-bottom:var(--space-8)}
+.sect .sh h2,.stats .sh h2{margin:0;font-size:32px;line-height:1.25}
 .sh>p{margin:0;max-width:52ch;font-size:var(--font-size-lg);line-height:var(--line-height-lg);color:var(--color-text-muted)}
 .stats .hint{margin-top:var(--space-5)}
 /* roomier line spacing for body copy on the landing page */
@@ -383,15 +383,21 @@ body[data-theme=dark] #shell-public .hero{background:linear-gradient(to bottom,v
 #shell-public .card>p,#shell-public .feat p,#shell-public .how p{line-height:1.7}
 .hint.dk{color:var(--color-text-faint)}
 .stats .stat-foot{margin-top:var(--space-5)}
-.statrow{align-items:stretch;gap:0}
+@media (min-width:721px){.statrow>div>b{margin-top:var(--space-6)}}
+@media (min-width:961px){.statrow .cube{margin-top:-36px}.stats .stat-foot{margin-left:33.3333%;padding-left:var(--space-5)}}
+.statrow{grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,2fr));align-items:stretch;gap:0}
+.statrow>.sh{display:block;margin:0;border-left:0;padding:0 var(--space-6) 0 0}
+.stats .statrow>.sh h2{max-width:none}
+.stats .statrow>.sh>p{margin-top:var(--space-4);max-width:none}
 .statrow>div{border-left:1px solid color-mix(in srgb,var(--color-text) 16%,transparent);padding-left:var(--space-5)}
 .cube{width:calc(100% + 40px);max-width:460px;margin:0 0 -28px -30px;--hairline-plate:var(--color-page-bg)}
 /* the mark is an outline; on hover it fills solid and the count takes the same colour (white on the black page) */
 .cube svg .dot,.cube svg .dot.off{fill:none;stroke:var(--hl-hi);transition:fill .26s var(--ease-standard),stroke .26s var(--ease-standard)}
 .cube svg .num{transition:stroke .26s var(--ease-standard)}
+#cube-stage svg .dot{display:none}
 .cube:hover svg .dot,.cube:hover svg .dot.off{fill:var(--color-text);stroke:var(--color-text)}
 .cube:hover svg .num{stroke:var(--color-text)}
-@media (max-width:720px){.statrow{align-items:start}.statrow>div{padding-left:var(--space-4);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--space-3);align-items:start}.statrow>div>.cube{grid-column:1;grid-row:1/5;width:100%;max-width:none;margin:0 0 0 -12px;transform:none!important}.statrow>div>b{grid-column:2;grid-row:2}.statrow>div>span{grid-column:2;grid-row:3}.statrow>div>.hint{grid-column:2;grid-row:4;align-self:start}}
+@media (max-width:720px){.statrow>.sh{padding:0 0 var(--space-6)}.statrow{align-items:start}.statrow>div:not(.sh){padding-left:var(--space-4);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--space-3);align-items:start}.statrow>div:not(.sh)>.cube{grid-column:1;grid-row:1/5;width:100%;max-width:none;margin:0 0 0 -12px;transform:none!important}.statrow>div:not(.sh)>b{grid-column:2;grid-row:2}.statrow>div:not(.sh)>span{grid-column:2;grid-row:3}.statrow>div:not(.sh)>.hint{grid-column:2;grid-row:4;align-self:start}}
 .stats b{display:block;font-size:var(--font-size-title);line-height:var(--line-height-title);font-weight:var(--font-weight-title)}
 .stats span{font-size:var(--font-size-lg);line-height:var(--line-height-lg);color:var(--color-text-muted)}
 .feat h3,.how h3{font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold);margin-bottom:var(--space-2)}
@@ -446,9 +452,10 @@ body[data-theme=dark] #shell-public .steps3 .step:hover{border-color:var(--color
 .src{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-top:auto}
 .cmp{border-collapse:separate;border-spacing:0;width:100%}
 .cmp th,.cmp td{padding:var(--space-3) var(--space-5);text-align:left;border-bottom:1px solid var(--color-surface-alt);font-size:var(--font-size-table);line-height:var(--line-height-table);vertical-align:middle}
-.cmp thead th{vertical-align:top;border-bottom:1px solid var(--color-border);padding-top:var(--space-5);padding-bottom:var(--space-5);font-weight:var(--font-weight-semibold)}
+.cmp thead th{vertical-align:bottom;border-bottom:1px solid var(--color-border);padding-top:var(--space-5);padding-bottom:var(--space-5);font-weight:var(--font-weight-semibold)}
 .cmp thead th .price{display:block;margin:var(--space-1) 0 var(--space-3);font-weight:var(--font-weight-regular);color:var(--color-text-muted)}
 .cmp thead th .nm{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);font-size:var(--font-size-lg);line-height:var(--line-height-lg);font-weight:var(--font-weight-bold)}
+.cmp thead th .badge{display:flex;width:max-content;margin-bottom:var(--space-2)}
 .cmp tbody th{font-weight:var(--font-weight-semibold)}
 .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
 .cmp .hl{background:var(--color-primary-tint-8);border-left:2px solid var(--color-primary);border-right:2px solid var(--color-primary)}
@@ -457,9 +464,12 @@ body[data-theme=dark] #shell-public .steps3 .step:hover{border-color:var(--color
 .cmp .yes{display:inline-flex;align-items:center;gap:6px;color:var(--color-success-text);font-weight:var(--font-weight-semibold)}
 .cmp .yes .ico{width:16px;height:16px}
 .cmpw{overflow-x:auto;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel)}
-.cmp{min-width:760px}
+.cmp{min-width:760px;table-layout:fixed}
+.cmp thead th:first-child{width:28%}
 .pfoot{padding:var(--space-8) 0 calc(var(--space-8) * 2);background:var(--color-page-bg);border-top:1px solid color-mix(in srgb,var(--color-text) 14%,transparent)}
 .pfoot .pwrap{display:flex;align-items:center;justify-content:space-between}
+.pfoot .legal{margin-top:var(--space-6)}
+.pfoot .legal p{margin:0;max-width:100ch}
 .pfoot nav{display:flex;gap:var(--space-5);font-size:13px}
 .pfoot nav a{color:var(--color-text-muted);text-decoration:none}
 .pfoot nav a:hover{color:var(--color-text)}
@@ -696,9 +706,9 @@ body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-fa
 
   <div class="band">
   <div class="pwrap stats">
-   <div class="sh"><h2>An answer that's almost right is still wrong.</h2>
-   <p>On our 300-question test, an AI assistant on its own got XX% right. With Versance's data it got 94%. With reasoning, 99%. Every answer traces back to the public filing it came from, so you can check it in seconds.</p></div>
    <div class="g3 statrow">
+    <div class="sh"><h2>An answer that's almost right is still wrong.</h2>
+   <p>On our 300-question test, an AI assistant on its own got XX% right. With Versance's data it got 94%. With reasoning, 99%. Every answer traces back to the public filing it came from, so you can check it in seconds.</p></div>
     <div><div class="cube" id="cube-stage"></div><b>85%</b><span>your assistant on its own</span></div>
     <div><div class="cube" id="cyl-stage"></div><b>94%</b><span>with the Data MCP</span></div>
     <div><div class="cube" id="pyr-stage"></div><b>99%</b><span>with the Reasoning MCP</span></div>
@@ -774,7 +784,7 @@ body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-fa
     <thead><tr>
      <th></th>
      <th><span class="nm">Data MCP</span><span class="price">[price]</span><a class="btn o block" href="#/signup">Get started</a></th>
-     <th class="hl"><span class="nm">Data + Reasoning <span class="st sel">Most accurate</span></span><span class="price">[price]</span><a class="btn p block" href="#/signup">Get started</a></th>
+     <th class="hl"><span class="st sel badge">Most accurate</span><span class="nm">Data + Reasoning</span><span class="price">[price]</span><a class="btn p block" href="#/signup">Get started</a></th>
      <th><span class="nm">Reasoning MCP</span><span class="price">[price]</span><a class="btn o block" href="#/signup">Get started</a></th>
     </tr></thead>
     <tbody>
@@ -794,7 +804,8 @@ body[data-theme=dark] #shell-public input::placeholder{color:var(--color-text-fa
   <footer class="pfoot"><div class="pwrap">
    <svg class="logo" viewBox="0 0 305 84"><use href="#logo"/></svg>
    <nav aria-label="Footer"><a href="#/" data-soon>Docs</a><a href="#/">Setup guides</a><a href="#/">Privacy</a><a href="#/">Terms</a><a href="#/">Contact</a></nav>
-  </div></footer>
+  </div>
+  <div class="pwrap legal"><p class="hint dk">Versance reduces errors, but it can't eliminate them. AI can still get things wrong, so check anything important against the source filing. Accuracy figures come from an internal test of <a href="#/">300 disclosure questions</a>.</p></div></footer>
  </section>
 </div>
 
