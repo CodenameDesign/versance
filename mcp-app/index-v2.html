@@ -789,6 +789,9 @@ body[data-theme=dark] #shell-public .demo .demo-h{
 body[data-theme=dark] #shell-public .demo .demo-h .tabs[role=tablist]{background:var(--app-dark-line)}
 body[data-theme=dark] #shell-public .demo .demo-h .tabs button{color:var(--color-text-muted)}
 body[data-theme=dark] #shell-public .demo .demo-h .tabs button[aria-selected=true]{background:var(--color-ink);color:var(--color-text)}
+.feat .card>p.q-ex{transform-origin:100% 100%}
+.feat .card>p.q-ex.off{opacity:0}
+.feat .card>p.q-ex.pop{animation:q-pop .42s var(--ease-standard) both}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1000px){.pnav{display:flex;justify-content:space-between}.pnav nav{display:none}}
 @media (max-width:960px){.g2.srv2{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2590,6 +2593,17 @@ function hlAlign(stage, svg) {
           b.textContent=fmt(Math.round(target*ease))+suffix;if(k<1)setTimeout(step,16)}
         step()})},{threshold:.6});
       io.observe(b)});
+  })();
+
+  /* the example questions pop up as they scroll into view */
+  (function(){
+    var qs=$$('.q-ex');if(!qs.length||reduceMotion||!('IntersectionObserver' in window))return;
+    qs.forEach(function(q){q.classList.add('off')});
+    var io=new IntersectionObserver(function(es){
+      es.filter(function(e){return e.isIntersecting}).forEach(function(e,i){
+        io.unobserve(e.target);e.target.style.animationDelay=(i*150)+'ms';
+        e.target.classList.remove('off');e.target.classList.add('pop')})},{threshold:.8});
+    qs.forEach(function(q){io.observe(q)});
   })();
 
   /* hero background: the Versance mark as a single flat plane of lines, tumbling about random axes */
