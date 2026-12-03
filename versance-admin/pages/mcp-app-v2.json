@@ -1,0 +1,59 @@
+{
+  "order": 41,
+  "name": "MCP app mockups, version B (homepage from the new copy doc)",
+  "slug": "mcp-app-v2",
+  "file": "mcp-app/index-v2.html",
+  "description": "Version B of the Versance MCP app mockups: the logged-out homepage rebuilt from the new copy doc, with an animated assistant demo (Data MCP and Reasoning MCP), icon blocks, counting key figures, benchmark, security and application sections. The connect flow and console screens are the same as the original. One self-contained file with a hash router.",
+  "parts": [
+    [
+      "Typography",
+      "/admin/system/typography/"
+    ],
+    [
+      "Colour",
+      "/admin/system/colour/"
+    ],
+    [
+      "Buttons",
+      "/admin/system/components/#buttons"
+    ],
+    [
+      "Pills and tabs",
+      "/admin/system/components/#pills"
+    ],
+    [
+      "Toggle and send",
+      "/admin/system/components/#toggle"
+    ],
+    [
+      "Fields",
+      "/admin/system/components/#fields"
+    ],
+    [
+      "Pane, tile and card",
+      "/admin/system/components/#surfaces"
+    ],
+    [
+      "Web app sidebar",
+      "/admin/system/components/#app-nav"
+    ]
+  ],
+  "notes": [
+    "Same routes as the original: #/ (homepage), #/dark (reversed on black), #/signin, #/signup, #/plan, #/consent, #/approved, #/forgot, #/setup, #/connections, #/usage, #/team, #/billing",
+    "Only the homepage differs from the original; the Mockup screens menu links back to the original file (mcp-app/index.html)",
+    "The hero demo plays on scroll-in and respects prefers-reduced-motion; the key figures count up once",
+    "The homepage title is 44px, outside the token type scale (largest size 28px); it needs a display size in the tokens before it can pass tools/audit.py",
+    "Made-up data only; prices, allowances and seat limits are [placeholders]"
+  ],
+  "group": "mcp",
+  "spec": [
+    {
+      "label": "About this page",
+      "bullets": [
+        "Built from the Versance tokens, inlined unchanged from design-tokens/tokens.css into the one file so it works when opened from disk",
+        "Uses the Versance lock-up logo (38px high); the console uses the web app's white 230px sidebar with the #C7E2F0 active pill",
+        "Primary actions are indigo (--color-primary); green is used only for status (connected, paid, in your plan)"
+      ]
+    }
+  ]
+}
